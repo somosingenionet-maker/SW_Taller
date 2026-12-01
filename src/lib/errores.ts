@@ -4,6 +4,18 @@
 // un solo sitio (App) en vez de dejar al usuario sin saber por qué no se guarda.
 export const MARCA_SOLO_LECTURA = 'Tu cuenta no tiene una suscripción activa';
 
+/**
+ * Evento que se lanza cuando el servidor rechaza un guardado por no tener suscripción activa. Lo lanza
+ * el cliente de Supabase (lib/supabase) al ver la respuesta, aunque la pantalla capture el error, y App
+ * abre la ventana «Necesitas una suscripción».
+ */
+export const EVENTO_SIN_SUSCRIPCION = 'doonty:sin-suscripcion';
+
+/** ¿Este cuerpo de respuesta del servidor es el rechazo por falta de suscripción? */
+export function esRechazoSinSuscripcion(cuerpo: string): boolean {
+  return cuerpo.includes(MARCA_SOLO_LECTURA) || cuerpo.includes('suscripcion_vencida');
+}
+
 export function mensajeSoloLectura(motivo: unknown): string | null {
   const texto = motivo instanceof Error ? motivo.message
     : typeof motivo === 'string' ? motivo

@@ -4,7 +4,7 @@ import { Sentry } from './lib/sentry';
 import type { Session } from '@supabase/supabase-js';
 import { fetchPerfil, signOut, mfaPendiente } from './lib/auth';
 import { llegaDeInvitacion, errorDeEnlace } from './lib/invitacion';
-import { mensajeDeError, mensajeSoloLectura, textoDeError } from './lib/errores';
+import { EVENTO_SIN_SUSCRIPCION, mensajeDeError, mensajeSoloLectura, textoDeError } from './lib/errores';
 import { avisar, avisarError, escucharAvisos, type Aviso } from './lib/avisos';
 import { getSuscripcion, type Suscripcion } from './lib/data/suscripcion';
 import { listVehiculos, createVehiculo, updateVehiculo, deleteVehiculo, guardarAceite, NuevoVehiculo, AceiteVehiculo } from './lib/data/vehiculos';
@@ -31,6 +31,7 @@ import type { IrA } from './ui/Marco';
 import LoginScreen from './components/LoginScreen';
 import ResetPasswordScreen from './components/ResetPasswordScreen';
 import SuscripcionBanner from './components/SuscripcionBanner';
+import SinSuscripcionModal from './components/SinSuscripcionModal';
 import type { TabId as PestanaEmpresa } from './components/CompanySettingsPanel';
 
 // Cada pestaña y cada ventana grande es un trozo aparte: quien entra a Inicio no descarga el taller,
@@ -83,12 +84,13 @@ export default function App() {
   // true si la contraseña fue correcta pero falta el código de la verificación en dos pasos.
   const [mfaRequerido, setMfaRequerido] = useState(false);
   const [seguridadOpen, setSeguridadOpen] = useState(false);
-  // Suscripción (prueba / pago / solo lectura) y regreso desde la página de pago de Stripe.
+  // Suscripción (pendiente / pago / solo lectura) y regreso desde la página de pago de Stripe.
   const [suscripcion, setSuscripcion] = useState<Suscripcion | null>(null);
   const [suscripcionOpen, setSuscripcionOpen] = useState(false);
-  // Aviso emergente (error o confirmación) de cualquier pantalla. `soloLectura`: el servidor rechazó
-  // el guardado porque la prueba o la suscripción ha terminado — se ofrece suscribirse.
-  const [aviso, setAviso] = useState<(Aviso & { soloLectura: boolean }) | null>(null);
+  // Aviso emergente (error o confirmación) de cualquier pantalla.
+  const [aviso, setAviso] = useState<Aviso | null>(null);
+  // Ventana «Necesitas una suscripción»: se abre cuando el servidor rechaza un guardado por falta de pago.
+  const [sinSuscripcion, setSinSuscripcion] = useState(false);
   // Resultado visible tras volver de pagar: confirmado, o la activación tarda más de lo normal.
   const [pagoMensaje, setPagoMensaje] = useState<'confirmado' | 'lento' | null>(null);
   const [pagoVolviendo, setPagoVolviendo] = useState(() => new URLSearchParams(window.location.search).get('suscripcion') === 'ok');
@@ -211,12 +213,15 @@ export default function App() {
   // Avisos emergentes: los que lanzan las pantallas (lib/avisos) y, como red de seguridad, cualquier
   // promesa rechazada que nadie capturó — ninguna acción debe fallar sin que el usuario lo vea.
   useEffect(() => {
-    const mostrar = (a: Aviso) => setAviso({ ...a, soloLectura: mensajeSoloLectura(a.mensaje) !== null });
+    // El rechazo por falta de suscripción no va en el aviso pequeño: abre la ventana grande.
+    const mostrar = (a: Aviso) => {
+      if (mensajeSoloLectura(a.mensaje) !== null) { setSinSuscripcion(true); return; }
+      setAviso(a);
+    };
     const alRechazar = (e: PromiseRejectionEvent) => {
-      const soloLectura = mensajeSoloLectura(e.reason);
-      if (soloLectura) {
+      if (mensajeSoloLectura(e.reason)) {
         e.preventDefault();
-        mostrar({ tipo: 'error', mensaje: soloLectura });
+        setSinSuscripcion(true);
         return;
       }
       // Peticiones canceladas a propósito o rechazos sin texto: no son un fallo que contar al usuario.
@@ -224,8 +229,14 @@ export default function App() {
       mostrar({ tipo: 'error', mensaje: mensajeDeError(e.reason, 'No se pudo completar la acción.') });
     };
     const dejarDeEscuchar = escucharAvisos(mostrar);
+    const alFaltarSuscripcion = () => setSinSuscripcion(true);
     window.addEventListener('unhandledrejection', alRechazar);
-    return () => { dejarDeEscuchar(); window.removeEventListener('unhandledrejection', alRechazar); };
+    window.addEventListener(EVENTO_SIN_SUSCRIPCION, alFaltarSuscripcion);
+    return () => {
+      dejarDeEscuchar();
+      window.removeEventListener('unhandledrejection', alRechazar);
+      window.removeEventListener(EVENTO_SIN_SUSCRIPCION, alFaltarSuscripcion);
+    };
   }, []);
   useEffect(() => {
     if (!aviso) return;
@@ -916,11 +927,17 @@ export default function App() {
           className={`print:hidden fixed top-4 left-1/2 -translate-x-1/2 z-[80] w-[92%] max-w-lg rounded-2xl border shadow-xl px-4 py-3 text-xs font-semibold flex items-start gap-3 ${aviso.tipo === 'error' ? 'border-rose-200 bg-rose-50 text-rose-800' : 'border-emerald-200 bg-emerald-50 text-emerald-800'}`}
         >
           <span className="flex-1 break-words">{aviso.mensaje}</span>
-          {aviso.soloLectura && currentUser.rol === 'admin' && (
-            <button onClick={() => { setAviso(null); setSuscripcionOpen(true); }} className="shrink-0 px-3 py-1.5 rounded-xl bg-white border border-rose-200 font-bold hover:bg-rose-100 transition cursor-pointer">Suscribirme</button>
-          )}
           <button onClick={() => setAviso(null)} aria-label="Cerrar aviso" className="shrink-0 font-bold opacity-70 hover:opacity-100 cursor-pointer">✕</button>
         </div>
+      )}
+
+      {sinSuscripcion && !suscripcionOpen && (
+        <SinSuscripcionModal
+          pendiente={suscripcion?.estado === 'pendiente'}
+          esAdmin={currentUser.rol === 'admin'}
+          onSuscribirme={() => { setSinSuscripcion(false); setSuscripcionOpen(true); }}
+          onClose={() => setSinSuscripcion(false)}
+        />
       )}
 
       <Suspense fallback={null}>

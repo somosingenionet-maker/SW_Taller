@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mensajeDeError, mensajeSoloLectura, textoDeError } from './errores';
+import { esRechazoSinSuscripcion, mensajeDeError, mensajeSoloLectura, textoDeError } from './errores';
 
 const MSG = 'Tu cuenta no tiene una suscripción activa, así que no se pueden guardar cambios. Puedes consultar y exportar tus datos. Suscríbete desde el botón «Suscripción».';
 
@@ -45,5 +45,16 @@ describe('mensajeDeError', () => {
     expect(textoDeError('b')).toBe('b');
     expect(textoDeError({ message: 'c' })).toBe('c');
     expect(textoDeError(7)).toBe('');
+  });
+});
+
+describe('esRechazoSinSuscripcion', () => {
+  it('reconoce la respuesta del servidor por el texto o por la pista', () => {
+    expect(esRechazoSinSuscripcion(JSON.stringify({ code: 'P0001', message: MSG, hint: 'suscripcion_vencida' }))).toBe(true);
+    expect(esRechazoSinSuscripcion('{"hint":"suscripcion_vencida"}')).toBe(true);
+    expect(esRechazoSinSuscripcion('{"error":"Tu cuenta no tiene una suscripción activa. Suscríbete desde el botón «Suscripción»."}')).toBe(true);
+  });
+  it('no confunde otros errores', () => {
+    expect(esRechazoSinSuscripcion('{"message":"duplicate key value violates unique constraint"}')).toBe(false);
   });
 });

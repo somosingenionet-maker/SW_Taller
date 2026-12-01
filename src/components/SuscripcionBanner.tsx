@@ -6,7 +6,7 @@ interface Props {
   onAbrir: () => void;
 }
 
-/** Franja de aviso con el estado de la prueba/suscripción; no sale si no hay nada que decir. */
+/** Franja de aviso con el estado de la suscripción; no sale si no hay nada que decir. */
 export default function SuscripcionBanner({ suscripcion, esAdmin, onAbrir }: Props) {
   const aviso = avisoSuscripcion(suscripcion);
   if (!aviso) return null;
