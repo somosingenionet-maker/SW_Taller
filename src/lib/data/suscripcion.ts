@@ -1,6 +1,6 @@
 import { supabase } from '../supabase';
 
-export type EstadoSuscripcionUI = 'sin_limite' | 'prueba' | 'activa' | 'impago' | 'cancelada' | 'vencida';
+export type EstadoSuscripcionUI = 'sin_limite' | 'pendiente' | 'activa' | 'impago' | 'cancelada' | 'vencida';
 
 export interface Suscripcion {
   estado: EstadoSuscripcionUI;
@@ -9,7 +9,6 @@ export interface Suscripcion {
   accesoHasta: string | null;
   /** Fin real del periodo pagado (próxima renovación). `accesoHasta` suma unos días de margen. */
   periodoFin: string | null;
-  pruebaHasta: string | null;
   plan: 'mensual' | 'anual' | null;
   cancelarAlFinal: boolean;
   tieneCliente: boolean;
@@ -54,14 +53,13 @@ export function avisoSuscripcion(s: Suscripcion, ahora = Date.now()): AvisoSuscr
   switch (s.estado) {
     case 'sin_limite':
       return null;
-    case 'prueba': {
-      const d = diasRestantes(s.accesoHasta, ahora);
+    case 'pendiente':
+      // Cuenta recién registrada: no hay prueba gratuita, se empieza a trabajar al suscribirse.
       return {
-        nivel: d <= 3 ? 'aviso' : 'info',
-        texto: d <= 1 ? 'Tu prueba gratuita termina hoy o mañana.' : `Prueba gratuita: te quedan ${d} días.`,
+        nivel: 'aviso',
+        texto: 'Tu cuenta está creada. Para empezar a trabajar con Doonty Motor, suscríbete: hasta entonces puedes mirar la aplicación, pero no guardar nada.',
         accion: 'suscribirse',
       };
-    }
     case 'activa':
       return s.cancelarAlFinal && finPeriodo(s)
         ? { nivel: 'info', texto: `Tu suscripción está cancelada y termina el ${fechaCorta(finPeriodo(s)!)}.`, accion: 'gestionar' }
@@ -83,10 +81,8 @@ export function avisoSuscripcion(s: Suscripcion, ahora = Date.now()): AvisoSuscr
     case 'vencida':
       return {
         nivel: 'error',
-        texto: s.estadoStripe === 'prueba'
-          ? 'Tu prueba gratuita ha terminado. Puedes ver y exportar tus datos, pero no modificarlos hasta que te suscribas.'
-          : 'Tu suscripción ha terminado. Puedes ver y exportar tus datos, pero no modificarlos hasta que la renueves.',
-        accion: s.tieneCliente && s.estadoStripe !== 'prueba' ? 'gestionar' : 'suscribirse',
+        texto: 'Tu suscripción ha terminado. Puedes ver y exportar tus datos, pero no modificarlos hasta que la renueves.',
+        accion: s.tieneCliente ? 'gestionar' : 'suscribirse',
       };
   }
 }
@@ -130,7 +126,7 @@ export interface DatosAlta {
   web?: string;
 }
 
-/** Alta pública de un taller en periodo de prueba. Devuelve el mensaje a mostrar. */
+/** Alta pública de un taller (queda pendiente de suscribirse). Devuelve el mensaje a mostrar. */
 export async function registrarTaller(datos: DatosAlta): Promise<string> {
   const r = await invocar<{ ok: true; mensaje: string }>('registro', { ...datos });
   return r.mensaje;

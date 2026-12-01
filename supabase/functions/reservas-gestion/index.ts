@@ -48,7 +48,7 @@ async function manejar(admin: SupabaseClient, req: Request, accion: string, cita
   if (!empresa) return json({ error: 'Empresa no encontrada.' }, 404);
   // Las funciones con service role se saltan el bloqueo de solo lectura de la base: aquí se respeta igual.
   if (empresa.acceso_hasta && new Date(empresa.acceso_hasta) < new Date()) {
-    return json({ error: 'Tu periodo de prueba o tu suscripción ha terminado. Suscríbete desde el botón «Suscripción».' }, 403);
+    return json({ error: 'Tu cuenta no tiene una suscripción activa. Suscríbete desde el botón «Suscripción».' }, 403);
   }
 
   if (accion === 'confirmar') {

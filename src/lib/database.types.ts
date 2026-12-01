@@ -617,7 +617,6 @@ export type Database = {
           periodo_fin: string | null
           plan_facturacion: string | null
           plantillas_recordatorios: Json
-          prueba_hasta: string | null
           razon_social: string
           recordatorios_automaticos_activos: boolean
           reservas_activas: boolean
@@ -671,7 +670,6 @@ export type Database = {
           periodo_fin?: string | null
           plan_facturacion?: string | null
           plantillas_recordatorios?: Json
-          prueba_hasta?: string | null
           razon_social?: string
           recordatorios_automaticos_activos?: boolean
           reservas_activas?: boolean
@@ -725,7 +723,6 @@ export type Database = {
           periodo_fin?: string | null
           plan_facturacion?: string | null
           plantillas_recordatorios?: Json
-          prueba_hasta?: string | null
           razon_social?: string
           recordatorios_automaticos_activos?: boolean
           reservas_activas?: boolean

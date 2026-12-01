@@ -5,7 +5,7 @@ const { avisoSuscripcion, diasRestantes, finPeriodo } = await import('./suscripc
 
 const AHORA = new Date('2026-10-13T12:00:00Z').getTime();
 const en = (dias: number) => new Date(AHORA + dias * 86_400_000).toISOString();
-const base = { estado: 'activa', estadoStripe: 'activa', accesoHasta: null, periodoFin: null, pruebaHasta: null, plan: null, cancelarAlFinal: false, tieneCliente: false, puedeEscribir: true } as const;
+const base = { estado: 'activa', estadoStripe: 'activa', accesoHasta: null, periodoFin: null, plan: null, cancelarAlFinal: false, tieneCliente: false, puedeEscribir: true } as const;
 
 describe('diasRestantes', () => {
   it('redondea hacia arriba y no baja de 0', () => {
@@ -22,10 +22,11 @@ describe('avisoSuscripcion', () => {
     expect(avisoSuscripcion({ ...base }, AHORA)).toBeNull();
   });
 
-  it('prueba: informa los días y se vuelve aviso en los últimos 3', () => {
-    expect(avisoSuscripcion({ ...base, estado: 'prueba', estadoStripe: 'prueba', accesoHasta: en(10) }, AHORA)).toMatchObject({ nivel: 'info', texto: 'Prueba gratuita: te quedan 10 días.', accion: 'suscribirse' });
-    expect(avisoSuscripcion({ ...base, estado: 'prueba', estadoStripe: 'prueba', accesoHasta: en(3) }, AHORA)?.nivel).toBe('aviso');
-    expect(avisoSuscripcion({ ...base, estado: 'prueba', estadoStripe: 'prueba', accesoHasta: en(0.5) }, AHORA)?.texto).toContain('termina hoy o mañana');
+  it('pendiente (recién registrada, sin prueba gratuita): aviso que invita a suscribirse', () => {
+    const a = avisoSuscripcion({ ...base, estado: 'pendiente', estadoStripe: 'pendiente', accesoHasta: en(-0.1), puedeEscribir: false }, AHORA);
+    expect(a).toMatchObject({ nivel: 'aviso', accion: 'suscribirse' });
+    expect(a?.texto).toContain('suscríbete');
+    expect(a?.texto).not.toMatch(/prueba/i);
   });
 
   it('activa pero cancelada: avisa de la fecha de fin', () => {
@@ -39,10 +40,10 @@ describe('avisoSuscripcion', () => {
     expect(avisoSuscripcion({ ...base, estado: 'impago', estadoStripe: 'impago', accesoHasta: en(2) }, AHORA)).toMatchObject({ nivel: 'aviso', accion: 'gestionar' });
   });
 
-  it('vencida tras la prueba: error y propone suscribirse', () => {
-    const a = avisoSuscripcion({ ...base, estado: 'vencida', estadoStripe: 'prueba', puedeEscribir: false }, AHORA);
+  it('vencida sin cliente de Stripe: error y propone suscribirse', () => {
+    const a = avisoSuscripcion({ ...base, estado: 'vencida', estadoStripe: 'cancelada', puedeEscribir: false }, AHORA);
     expect(a).toMatchObject({ nivel: 'error', accion: 'suscribirse' });
-    expect(a?.texto).toContain('prueba gratuita ha terminado');
+    expect(a?.texto).toContain('suscripción ha terminado');
   });
 
   it('vencida de un cliente que ya pagó: propone gestionar el pago', () => {

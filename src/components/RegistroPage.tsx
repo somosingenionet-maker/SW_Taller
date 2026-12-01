@@ -3,7 +3,7 @@ import { CheckCircle2, Mail } from 'lucide-react';
 import { registrarTaller } from '../lib/data/suscripcion';
 import PantallaAcceso from '../ui/Acceso';
 
-/** Alta pública de un taller: prueba gratuita de 14 días sin tarjeta. */
+/** Alta pública de un taller. No hay prueba gratuita: la cuenta empieza a funcionar al suscribirse. */
 export default function RegistroPage() {
   const [nombreTaller, setNombreTaller] = useState('');
   const [nombre, setNombre] = useState('');
@@ -38,8 +38,8 @@ export default function RegistroPage() {
         </div>
       ) : (
         <>
-          <h1>Prueba Doonty Motor gratis</h1>
-          <p className="u-sub-acceso">14 días con todo incluido. Sin tarjeta. Sin compromiso.</p>
+          <h1>Crea tu cuenta de Doonty Motor</h1>
+          <p className="u-sub-acceso">Crea tu cuenta, entra y suscríbete para empezar a trabajar. Todo incluido.</p>
 
           <form onSubmit={enviar}>
             <div className="u-campo">
@@ -76,7 +76,7 @@ export default function RegistroPage() {
 
             {error && <div role="alert" className="u-error">{error}</div>}
 
-            <button type="submit" disabled={enviando || !acepta} className="u-btn pri grande">{enviando ? 'Creando tu cuenta…' : 'Empezar mi prueba gratuita'}</button>
+            <button type="submit" disabled={enviando || !acepta} className="u-btn pri grande">{enviando ? 'Creando tu cuenta…' : 'Crear mi cuenta'}</button>
             <p className="u-aparte">¿Ya tienes cuenta? <a href="/" className="u-enlace-acceso">Entrar</a></p>
           </form>
         </>

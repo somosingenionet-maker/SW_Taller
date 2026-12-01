@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { mensajeDeError, mensajeSoloLectura, textoDeError } from './errores';
 
-const MSG = 'Tu periodo de prueba o tu suscripción ha terminado. Puedes consultar y exportar tus datos, pero no modificarlos. Suscríbete desde el botón «Suscripción».';
+const MSG = 'Tu cuenta no tiene una suscripción activa, así que no se pueden guardar cambios. Puedes consultar y exportar tus datos. Suscríbete desde el botón «Suscripción».';
 
 describe('mensajeSoloLectura', () => {
   it('reconoce el error del servidor en un Error, un texto o un objeto con message', () => {

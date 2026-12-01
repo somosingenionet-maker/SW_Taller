@@ -95,7 +95,7 @@ export default function LoginScreen({ authError }: LoginScreenProps) {
               {loading ? <span className="animate-spin w-4 h-4 border-2 border-white border-t-transparent rounded-full" /> : <LogIn />}
               {loading ? 'Verificando...' : 'Iniciar sesión'}
             </button>
-            <p className="u-aparte">¿Aún no tienes cuenta? <a href="/registro" className="u-enlace-acceso">Prueba 14 días gratis</a></p>
+            <p className="u-aparte">¿Aún no tienes cuenta? <a href="/registro" className="u-enlace-acceso">Crea tu cuenta</a></p>
           </form>
         </>
       ) : (

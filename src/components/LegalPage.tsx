@@ -13,7 +13,7 @@ const TITULOS: Record<LegalPageProps['page'], string> = {
 };
 
 const CONTACTO = 'comercial@somosingenio.net';
-const ULTIMA_ACTUALIZACION = '20 de noviembre de 2026';
+const ULTIMA_ACTUALIZACION = '1 de diciembre de 2026';
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -434,13 +434,13 @@ function Terminos() {
         </p>
       </Section>
       
-      <Section title="8. Prueba gratuita, precios y facturación">
+      <Section title="8. Alta, precios y facturación">
         <p>
-          <b>Prueba gratuita.</b> Al registrarte tienes 14 días de prueba con todas las funciones, sin
-          tarjeta y sin compromiso. Al terminar, si no te suscribes, tu cuenta pasa a <b>modo solo
-          lectura</b>: puedes seguir viendo y exportando tus datos, pero no crear, modificar ni borrar
-          nada hasta que te suscribas. Conservamos tus datos 90 días desde que termina la prueba, para
-          que puedas retomarlo. Antes de eliminarlos te avisamos por correo a los administradores de la
+          <b>Alta.</b> Al registrarte se crea tu cuenta, pero para empezar a usar la aplicación tienes que
+          suscribirte: no hay periodo de prueba gratuito. Mientras no te suscribas, o si tu suscripción
+          termina, tu cuenta queda en <b>modo solo lectura</b>: puedes ver y exportar tus datos, pero no
+          crear, modificar ni borrar nada. Conservamos los datos de una cuenta en ese modo durante 90 días,
+          para que puedas retomarla. Antes de eliminarlos te avisamos por correo a los administradores de la
           cuenta: un primer aviso con al menos 14 días de antelación y un último aviso 7 días antes.
           Pasado ese plazo, los datos se eliminan de forma definitiva y no se pueden recuperar; para
           conservarlos basta con suscribirte antes de esa fecha. Si ya has emitido facturas desde la

@@ -41,7 +41,7 @@ avisos, responde a este correo y dejaremos de enviártelos.» Las respuestas lle
 (no a Doonty), y es el taller quien marca «No enviarle avisos» en la ficha del cliente: **no hay un
 enlace de baja que funcione solo.**
 
-**Correo de bienvenida** (plantilla de Supabase): 14 días gratis, sin tarjeta.
+**Sin prueba gratuita (desde el 2026-12-01):** el taller se registra, pero no puede guardar nada hasta que se suscribe (Términos §8, «Alta»). El correo de bienvenida (plantilla de Supabase) ya no habla de días gratis.
 
 **Aceptación del presupuesto desde el portal del cliente** (sin firma dibujada): el cliente lee el texto «Acepto el
 presupuesto OT-… para … por un importe de … € (IVA incluido) y autorizo la realización de los trabajos descritos», escribe

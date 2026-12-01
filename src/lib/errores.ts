@@ -1,8 +1,8 @@
-// El servidor bloquea la escritura de una empresa cuya prueba o suscripción ha caducado
-// (disparador `exigir_suscripcion_activa`, migración suscripciones) con este mensaje. Muchos
+// El servidor bloquea la escritura de una empresa sin suscripción activa (disparador
+// `exigir_suscripcion_activa`, migraciones suscripciones y sin_prueba_gratuita) con este mensaje. Muchos
 // formularios no capturan los errores de guardado, así que se detecta aquí para enseñarlo desde
 // un solo sitio (App) en vez de dejar al usuario sin saber por qué no se guarda.
-export const MARCA_SOLO_LECTURA = 'Tu periodo de prueba o tu suscripción ha terminado';
+export const MARCA_SOLO_LECTURA = 'Tu cuenta no tiene una suscripción activa';
 
 export function mensajeSoloLectura(motivo: unknown): string | null {
   const texto = motivo instanceof Error ? motivo.message
