@@ -1,6 +1,7 @@
 import { supabase } from '../supabase';
 import type { Vehiculo } from '../../types';
 import type { Database } from '../database.types';
+import { leerTodo } from './paginar';
 
 // empresa_id es NOT NULL sin default en el tipo generado (lo rellena el
 // trigger set_empresa_id() en el servidor si no se envía) — el cliente nunca
@@ -71,15 +72,16 @@ function toRow(v: NuevoVehiculo) {
 }
 
 export async function listVehiculos(): Promise<Vehiculo[]> {
-  const { data, error } = await supabase
+  const data = await leerTodo((desde, hasta) => supabase
     .from('vehiculos')
     .select(COLS)
     // fecha_registro es solo la fecha (sin hora) — para que el más reciente
     // quede primero incluso entre varios dados de alta el mismo día, se
     // ordena por created_at, que sí tiene precisión de segundos.
-    .order('created_at', { ascending: false });
-  if (error) throw new Error(error.message);
-  return (data ?? []).map((r) => mapVehiculo(r as unknown as VehiculoRow));
+    .order('created_at', { ascending: false })
+    .order('id')
+    .range(desde, hasta));
+  return data.map((r) => mapVehiculo(r as unknown as VehiculoRow));
 }
 
 /** Traduce los errores de duplicado de la base de datos a un mensaje que el usuario entienda. */

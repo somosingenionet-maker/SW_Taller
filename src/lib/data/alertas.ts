@@ -1,5 +1,6 @@
 import { supabase } from '../supabase';
 import type { Alerta, AlertaTipo } from '../../types';
+import { leerTodo } from './paginar';
 
 const COLS = 'id, vehiculo_id, tipo, descripcion, estado, fecha_limite, kilometraje_limite, recordatorio_enviado_en, ultimo_aviso_enviado_en';
 
@@ -25,9 +26,9 @@ function mapAlerta(r: AlertaRow): Alerta {
 }
 
 export async function listAlertas(): Promise<Alerta[]> {
-  const { data, error } = await supabase.from('alertas').select(COLS).order('created_at', { ascending: true });
-  if (error) throw new Error(error.message);
-  return (data ?? []).map((r) => mapAlerta(r as unknown as AlertaRow));
+  const data = await leerTodo((desde, hasta) => supabase.from('alertas').select(COLS)
+    .order('created_at', { ascending: true }).order('id').range(desde, hasta));
+  return data.map((r) => mapAlerta(r as unknown as AlertaRow));
 }
 
 /** Deja una alerta de lado sin cambiar la fecha del vehículo («no aplica»: vendido, lo lleva otro…). */

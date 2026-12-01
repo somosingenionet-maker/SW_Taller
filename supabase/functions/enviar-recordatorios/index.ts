@@ -17,6 +17,7 @@ import {
 import { initSentry, conSentry, Sentry } from '../_shared/sentry.ts';
 import { falta2Factor, MENSAJE_2FACTOR } from '../_shared/mfa.ts';
 import { perfilTieneModulo, mensajeSinModulo } from '../_shared/modulos.ts';
+import { leerTodo } from '../_shared/paginar.ts';
 
 initSentry('enviar-recordatorios');
 
@@ -265,12 +266,19 @@ async function enviarAvisosPersonalizados(
   admin: SupabaseClient, empresa: Empresa, hoy: string,
   resumen: { enviados: number; fallidos: number; personalizados: number; errores: string[] },
 ) {
-  const { data: avisos, error } = await admin.from('avisos_cliente')
-    .select('id, cliente_id, vehiculo_id, motivo, mensaje, avisar_en, avisar_km, repetir_meses, enviado_en, canal')
-    .eq('empresa_id', empresa.id).eq('estado', 'programado');
-  if (error) { resumen.errores.push(`empresa ${empresa.id} (avisos personalizados): ${error.message}`); return; }
+  // Se leen TODOS antes de enviar nada (por páginas: la API corta en 1000); al enviar cambian de estado.
+  let avisos;
+  try {
+    avisos = await leerTodo((desde, hasta) => admin.from('avisos_cliente')
+      .select('id, cliente_id, vehiculo_id, motivo, mensaje, avisar_en, avisar_km, repetir_meses, enviado_en, canal')
+      .eq('empresa_id', empresa.id).eq('estado', 'programado')
+      .order('id').range(desde, hasta));
+  } catch (e) {
+    resumen.errores.push(`empresa ${empresa.id} (avisos personalizados): ${e instanceof Error ? e.message : String(e)}`);
+    return;
+  }
 
-  for (const aviso of avisos ?? []) {
+  for (const aviso of avisos) {
     try {
       const { data: vehiculo } = aviso.vehiculo_id
         ? await admin.from('vehiculos').select('id, marca, modelo, matricula, kilometraje').eq('id', aviso.vehiculo_id).single()
@@ -373,19 +381,25 @@ async function manejarLote(admin: SupabaseClient) {
       const vigila: Record<string, boolean> = { itv: fila.avisos_itv, seguro: fila.avisos_seguro, impuesto: fila.avisos_impuesto, aceite: true };
       resumen.empresas++;
 
-      const { data: alertas, error: alertasErr } = await admin
-        .from('alertas')
-        .select('id, vehiculo_id, tipo, fecha_limite, kilometraje_limite, recordatorio_enviado_en, ultimo_aviso_enviado_en')
-        .eq('empresa_id', empresa.id)
-        .neq('estado', 'atendida')
-        // Pendientes de recordatorio, más las de aceite que aún pueden necesitar el último aviso.
-        .or('recordatorio_enviado_en.is.null,and(tipo.eq.aceite,ultimo_aviso_enviado_en.is.null)');
-      if (alertasErr) {
-        resumen.errores.push(`empresa ${empresa.id}: ${alertasErr.message}`);
+      // Por páginas: la API corta en 1000 y un taller grande tiene más vencimientos pendientes; sin esto, los
+      // que quedaban fuera no se miraban NUNCA (cada noche volvían las mismas 1000). Se leen todas antes de enviar.
+      let alertas;
+      try {
+        alertas = await leerTodo((desde, hasta) => admin
+          .from('alertas')
+          .select('id, vehiculo_id, tipo, fecha_limite, kilometraje_limite, recordatorio_enviado_en, ultimo_aviso_enviado_en')
+          .eq('empresa_id', empresa.id)
+          .neq('estado', 'atendida')
+          // Pendientes de recordatorio, más las de aceite que aún pueden necesitar el último aviso.
+          .or('recordatorio_enviado_en.is.null,and(tipo.eq.aceite,ultimo_aviso_enviado_en.is.null)')
+          .order('id')
+          .range(desde, hasta));
+      } catch (e) {
+        resumen.errores.push(`empresa ${empresa.id}: ${e instanceof Error ? e.message : String(e)}`);
         continue;
       }
 
-      for (const alerta of alertas ?? []) {
+      for (const alerta of alertas) {
         resumen.alertasEvaluadas++;
         try {
           const { data: vehiculo } = await admin

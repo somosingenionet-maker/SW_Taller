@@ -1,6 +1,7 @@
 import { supabase } from '../supabase';
 import type { EnvioAeat, EstadoEnvioAeat, Factura, LineaDocumento } from '../../types';
 import type { Database } from '../database.types';
+import { leerTodo } from './paginar';
 
 // empresa_id y numero los rellenan los triggers del servidor
 // (set_empresa_id / set_numero_factura) — el cliente nunca los envía.
@@ -134,12 +135,13 @@ async function getFactura(id: string): Promise<Factura> {
 }
 
 export async function listFacturas(): Promise<Factura[]> {
-  const { data, error } = await supabase
+  const data = await leerTodo((desde, hasta) => supabase
     .from('facturas')
     .select(SELECT)
-    .order('created_at', { ascending: false });
-  if (error) throw new Error(error.message);
-  return (data ?? []).map((r) => mapFactura(r as unknown as FacturaRow));
+    .order('created_at', { ascending: false })
+    .order('id')
+    .range(desde, hasta));
+  return data.map((r) => mapFactura(r as unknown as FacturaRow));
 }
 
 export interface FacturasResumen {

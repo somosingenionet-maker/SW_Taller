@@ -1,6 +1,7 @@
 import { supabase } from '../supabase';
 import type { Producto, MovimientoStock } from '../../types';
 import type { Database } from '../database.types';
+import { leerTodo } from './paginar';
 
 type ProductoInsert = Database['public']['Tables']['productos']['Insert'];
 type MovimientoInsert = Database['public']['Tables']['movimientos_stock']['Insert'];
@@ -45,9 +46,8 @@ function toRow(p: Producto) {
 }
 
 export async function listProductos(): Promise<Producto[]> {
-  const { data, error } = await supabase.from('productos').select(SELECT).order('nombre');
-  if (error) throw new Error(error.message);
-  return (data ?? []).map((r) => mapProducto(r as ProductoRow));
+  const data = await leerTodo((desde, hasta) => supabase.from('productos').select(SELECT).order('nombre').order('id').range(desde, hasta));
+  return data.map((r) => mapProducto(r as ProductoRow));
 }
 
 /** Crea un producto. `stockInicial`, si es > 0, genera un movimiento de entrada
@@ -99,13 +99,14 @@ function mapMovimiento(r: MovimientoRow): MovimientoStock {
 }
 
 export async function listMovimientos(productoId: string): Promise<MovimientoStock[]> {
-  const { data, error } = await supabase
+  const data = await leerTodo((desde, hasta) => supabase
     .from('movimientos_stock')
     .select(MOVIMIENTO_SELECT)
     .eq('producto_id', productoId)
-    .order('created_at', { ascending: false });
-  if (error) throw new Error(error.message);
-  return (data ?? []).map((r) => mapMovimiento(r as MovimientoRow));
+    .order('created_at', { ascending: false })
+    .order('id')
+    .range(desde, hasta));
+  return data.map((r) => mapMovimiento(r as MovimientoRow));
 }
 
 export interface NuevoMovimiento {

@@ -1,6 +1,7 @@
 import { supabase } from '../supabase';
 import type { Cliente, InteraccionCliente } from '../../types';
 import type { Database } from '../database.types';
+import { leerTodo } from './paginar';
 
 // empresa_id lo rellena el trigger set_empresa_id() en el servidor.
 type ClienteInsert = Database['public']['Tables']['clientes']['Insert'];
@@ -65,15 +66,16 @@ async function getCliente(id: string): Promise<Cliente> {
 }
 
 export async function listClientes(): Promise<Cliente[]> {
-  const { data, error } = await supabase
+  const data = await leerTodo((desde, hasta) => supabase
     .from('clientes')
     .select(SELECT)
     // fecha_registro es solo la fecha (sin hora) — para que el más reciente
     // quede primero incluso entre varios dados de alta el mismo día, se
     // ordena por created_at, que sí tiene precisión de segundos.
-    .order('created_at', { ascending: false });
-  if (error) throw new Error(error.message);
-  return (data ?? []).map((r) => mapCliente(r as unknown as ClienteRow));
+    .order('created_at', { ascending: false })
+    .order('id')
+    .range(desde, hasta));
+  return data.map((r) => mapCliente(r as unknown as ClienteRow));
 }
 
 export async function createCliente(input: NuevoCliente): Promise<Cliente> {

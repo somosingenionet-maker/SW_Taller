@@ -2,6 +2,7 @@ import { supabase } from '../supabase';
 import type { Database } from '../database.types';
 import type { AvisoCliente } from '../../types';
 import { siguienteRepeticion } from '../../utils/avisos';
+import { leerTodo } from './paginar';
 
 type AvisoRow = Database['public']['Tables']['avisos_cliente']['Row'];
 type AvisoInsert = Database['public']['Tables']['avisos_cliente']['Insert'];
@@ -27,9 +28,9 @@ function mapAviso(r: Pick<AvisoRow, 'id' | 'cliente_id' | 'vehiculo_id' | 'motiv
 }
 
 export async function listAvisos(): Promise<AvisoCliente[]> {
-  const { data, error } = await supabase.from('avisos_cliente').select(COLS).order('created_at', { ascending: true });
-  if (error) throw new Error(error.message);
-  return (data ?? []).map((r) => mapAviso(r));
+  const data = await leerTodo((desde, hasta) => supabase.from('avisos_cliente').select(COLS)
+    .order('created_at', { ascending: true }).order('id').range(desde, hasta));
+  return data.map((r) => mapAviso(r));
 }
 
 export type NuevoAviso = Pick<AvisoCliente, 'clienteId' | 'motivo' | 'mensaje'> & Partial<Pick<AvisoCliente, 'vehiculoId' | 'nota' | 'avisarEn' | 'avisarKm' | 'repetirMeses' | 'ordenId'>>;

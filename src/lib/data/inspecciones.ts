@@ -4,6 +4,7 @@ import {
   descripcionLinea, puntosPendientesDeAnadir, redondear2, totalPuntos,
   type EstadoInspeccion, type EstadoPunto, type PuntoAprobable,
 } from '../../utils/inspeccion';
+import { leerTodo } from './paginar';
 
 export interface InspeccionPunto {
   id: string;
@@ -265,15 +266,16 @@ export interface AprobadoEnInspeccion { puntoId: string; ordenId: string; precio
  * las que aún no se han añadido a su orden). Solo puntos con problema y con precio, como al añadirlos.
  */
 export async function listAprobadosEnInspecciones(): Promise<AprobadoEnInspeccion[]> {
-  const { data, error } = await supabase
+  const data = await leerTodo((desde, hasta) => supabase
     .from('inspeccion_puntos')
     .select('id, precio, inspecciones!inner ( orden_id, estado )')
     .eq('decision', 'aprobado')
     .in('estado', ['atencion', 'urgente'])
     .gt('precio', 0)
-    .eq('inspecciones.estado', 'respondida');
-  if (error) throw new Error(error.message);
-  return ((data ?? []) as unknown as { id: string; precio: number; inspecciones: { orden_id: string } | null }[])
+    .eq('inspecciones.estado', 'respondida')
+    .order('id')
+    .range(desde, hasta));
+  return (data as unknown as { id: string; precio: number; inspecciones: { orden_id: string } | null }[])
     .filter((r) => r.inspecciones)
     .map((r) => ({ puntoId: r.id, ordenId: r.inspecciones!.orden_id, precio: Number(r.precio) }));
 }

@@ -1,6 +1,7 @@
 import { supabase } from '../supabase';
 import type { Proveedor } from '../../types';
 import type { Database } from '../database.types';
+import { leerTodo } from './paginar';
 
 // empresa_id lo rellena el disparador set_empresa_id() del servidor: el cliente nunca lo envía.
 type ProveedorInsert = Database['public']['Tables']['proveedores']['Insert'];
@@ -33,9 +34,8 @@ function traducir(e: { message: string }): Error {
 }
 
 export async function listProveedores(): Promise<Proveedor[]> {
-  const { data, error } = await supabase.from('proveedores').select(SELECT).order('nombre');
-  if (error) throw new Error(error.message);
-  return (data ?? []).map((r) => mapProveedor(r as Row));
+  const data = await leerTodo((desde, hasta) => supabase.from('proveedores').select(SELECT).order('nombre').order('id').range(desde, hasta));
+  return data.map((r) => mapProveedor(r as Row));
 }
 
 export async function createProveedor(p: Omit<Proveedor, 'id'>): Promise<Proveedor> {

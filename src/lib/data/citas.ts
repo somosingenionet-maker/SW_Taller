@@ -2,6 +2,7 @@ import { supabase } from '../supabase';
 import type { Cita } from '../../types';
 import type { Database } from '../database.types';
 import { invocarFuncion } from './funciones';
+import { leerTodo } from './paginar';
 
 type CitaInsert = Database['public']['Tables']['citas']['Insert'];
 type CitaUpdate = Database['public']['Tables']['citas']['Update'];
@@ -72,12 +73,13 @@ function toRow(c: Omit<Cita, 'id'>) {
 }
 
 export async function listCitas(desde?: string, hasta?: string): Promise<Cita[]> {
-  let query = supabase.from('citas').select(SELECT).order('fecha_hora');
-  if (desde) query = query.gte('fecha_hora', desde);
-  if (hasta) query = query.lte('fecha_hora', hasta);
-  const { data, error } = await query;
-  if (error) throw new Error(error.message);
-  return (data ?? []).map((r) => mapCita(r as CitaRow));
+  const data = await leerTodo((ini, fin) => {
+    let query = supabase.from('citas').select(SELECT);
+    if (desde) query = query.gte('fecha_hora', desde);
+    if (hasta) query = query.lte('fecha_hora', hasta);
+    return query.order('fecha_hora').order('id').range(ini, fin);
+  });
+  return data.map((r) => mapCita(r as CitaRow));
 }
 
 export async function createCita(c: Omit<Cita, 'id'>): Promise<Cita> {

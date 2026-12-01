@@ -1,6 +1,7 @@
 import { supabase } from '../supabase';
 import type { Database } from '../database.types';
 import type { NotificacionCliente } from '../../types';
+import { leerTodo } from './paginar';
 
 type NotificacionInsert = Database['public']['Tables']['notificaciones_cliente']['Insert'];
 
@@ -28,9 +29,9 @@ function mapNotificacion(r: NotificacionRow): NotificacionCliente {
 }
 
 export async function listNotificaciones(): Promise<NotificacionCliente[]> {
-  const { data, error } = await supabase.from('notificaciones_cliente').select(COLS).order('fecha_envio', { ascending: false });
-  if (error) throw new Error(error.message);
-  return (data ?? []).map((r) => mapNotificacion(r as NotificacionRow));
+  const data = await leerTodo((desde, hasta) => supabase.from('notificaciones_cliente').select(COLS)
+    .order('fecha_envio', { ascending: false }).order('id').range(desde, hasta));
+  return data.map((r) => mapNotificacion(r as NotificacionRow));
 }
 
 export async function deleteNotificacion(id: string): Promise<void> {
