@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Lock, Eye, EyeOff, Check } from 'lucide-react';
-import { updatePassword } from '../lib/auth';
+import { updatePassword, mensajeCambioPassword, signOut } from '../lib/auth';
 import { validarPassword, REQUISITOS_PASSWORD } from '../utils/password';
 import PantallaAcceso from '../ui/Acceso';
 
@@ -27,7 +27,12 @@ export default function ResetPasswordScreen({ onDone }: ResetPasswordScreenProps
     setSaving(true);
     const err = await updatePassword(password);
     setSaving(false);
-    if (err) { setError(err); return; }
+    if (err) {
+      setError(/session missing|not authenticated|invalid jwt|jwt expired/i.test(err)
+        ? 'El enlace ha caducado. Vuelve a la pantalla de acceso y pulsa «¿Olvidaste tu contraseña?» para recibir otro.'
+        : mensajeCambioPassword(err, 'nueva'));
+      return;
+    }
     onDone();
   };
 
@@ -64,6 +69,11 @@ export default function ResetPasswordScreen({ onDone }: ResetPasswordScreenProps
           {saving ? 'Guardando...' : 'Guardar y entrar'}
         </button>
       </form>
+
+      {/* Salir sin cambiarla: cierra la sesión temporal del enlace y vuelve al acceso normal. */}
+      <button type="button" className="u-btn fantasma grande" style={{ marginTop: 12 }} onClick={() => { void signOut(); }}>
+        Salir sin cambiarla
+      </button>
     </PantallaAcceso>
   );
 }

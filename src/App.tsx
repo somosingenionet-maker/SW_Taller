@@ -3,7 +3,7 @@ import { supabase } from './lib/supabase';
 import { Sentry } from './lib/sentry';
 import type { Session } from '@supabase/supabase-js';
 import { fetchPerfil, signOut, mfaPendiente } from './lib/auth';
-import { llegaDeInvitacion, errorDeEnlace } from './lib/invitacion';
+import { errorDeEnlace, debeElegirPassword, passwordElegida } from './lib/invitacion';
 import { EVENTO_SIN_SUSCRIPCION, mensajeDeError, mensajeSoloLectura, textoDeError } from './lib/errores';
 import { avisar, avisarError, escucharAvisos, type Aviso } from './lib/avisos';
 import { getSuscripcion, type Suscripcion } from './lib/data/suscripcion';
@@ -80,7 +80,8 @@ export default function App() {
   const [authError, setAuthError] = useState<string | null>(errorDeEnlace);
   // true mientras dura el flujo de "restablecer contraseña" (enlace del email de recuperación).
   // También se muestra al llegar desde el enlace de invitación del alta (hay que elegir contraseña).
-  const [passwordRecovery, setPasswordRecovery] = useState(llegaDeInvitacion);
+  // Se decide leyendo el enlace al cargar (lib/invitacion), no solo con el evento de Supabase, que se perdía.
+  const [passwordRecovery, setPasswordRecovery] = useState(debeElegirPassword);
   // true si la contraseña fue correcta pero falta el código de la verificación en dos pasos.
   const [mfaRequerido, setMfaRequerido] = useState(false);
   const [seguridadOpen, setSeguridadOpen] = useState(false);
@@ -146,7 +147,9 @@ export default function App() {
     const aplicarSesion = async (session: Session | null) => {
       const userId = session?.user.id;
       if (!userId) {
-        if (mounted) { setCurrentUser(null); setMfaRequerido(false); }
+        // Sin sesión no se puede guardar ninguna contraseña: se deja de pedir y se muestra el acceso normal.
+        passwordElegida();
+        if (mounted) { setCurrentUser(null); setMfaRequerido(false); setPasswordRecovery(false); }
         return;
       }
       // Con la verificación en dos pasos activada, la sesión solo con contraseña no sirve:
@@ -728,7 +731,7 @@ export default function App() {
   // Enlace de recuperación de contraseña: pedir la nueva antes de entrar,
   // aunque la sesión temporal ya esté activa.
   if (passwordRecovery) {
-    return <ResetPasswordScreen onDone={() => setPasswordRecovery(false)} />;
+    return <ResetPasswordScreen onDone={() => { passwordElegida(); setPasswordRecovery(false); }} />;
   }
 
   // Contraseña correcta pero falta el código de la verificación en dos pasos.
