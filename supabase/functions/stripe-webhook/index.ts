@@ -16,6 +16,8 @@ import { EVENTOS_ATENDIDOS, planificarEvento } from './logic.ts';
 import { avisoInternoDelEvento, construirCorreoSuscripcion, correoDelEvento, type CorreoPendiente } from './correos.ts';
 import { enviarAvisoPlataforma } from '../_shared/avisoPlataforma.ts';
 import { initSentry, conSentry, Sentry } from '../_shared/sentry.ts';
+import { avisoDesdeCheckout, avisoDesdeFactura, configIngenio, type EmpresaFiscal } from '../_shared/avisoIngenio.ts';
+import { avisarCobro, depsSupabase } from '../_shared/avisoIngenioCola.ts';
 
 initSentry('stripe-webhook');
 
@@ -78,6 +80,40 @@ async function avisarPlataforma(admin: any, evento: Record<string, unknown>, emp
   }
 }
 
+/**
+ * Aviso a InGenio Admin (facturación de Daniel) de un cobro: `invoice.paid` con importe > 0, o un pago único de Checkout
+ * sin factura. Va al final, cuando el evento ya se aplicó. Nunca lanza ni cambia la respuesta a Stripe: si InGenio no
+ * contesta, el aviso queda pendiente en `avisos_ingenio` y lo reintenta el cron `avisos-ingenio`.
+ */
+// deno-lint-ignore no-explicit-any
+async function avisarIngenio(admin: any, evento: Record<string, any>, empresaIdConocida: string | undefined): Promise<void> {
+  try {
+    const o = evento?.data?.object ?? {};
+    const construir = evento.type === 'invoice.paid' ? avisoDesdeFactura
+      : evento.type === 'checkout.session.completed' ? avisoDesdeCheckout : null;
+    if (!construir || !construir(o, null)) return; // este evento no es un cobro que avisar: ni siquiera consultar
+
+    let empresaId: string | undefined = empresaIdConocida ?? o.metadata?.empresa_id ?? o.client_reference_id ?? undefined;
+    const cliente = typeof o.customer === 'string' ? o.customer : o.customer?.id;
+    if (!empresaId && cliente) {
+      const { data } = await admin.from('empresas').select('id').eq('stripe_customer_id', cliente).maybeSingle();
+      empresaId = data?.id;
+    }
+    let empresa: EmpresaFiscal | null = null;
+    if (empresaId) {
+      const { data } = await admin.from('empresas').select('nombre, razon_social, nif, direccion_fiscal, ciudad, correo').eq('id', empresaId).maybeSingle();
+      empresa = data ?? null;
+    }
+    const datos = construir(o, empresa);
+    if (!datos) return;
+    const cfg = configIngenio();
+    await avisarCobro(datos, empresa ? empresaId! : null, depsSupabase(admin, cfg), cfg);
+  } catch (e) {
+    console.error('Aviso a InGenio fallido:', e instanceof Error ? e.message : e);
+    Sentry.captureException(e);
+  }
+}
+
 Deno.serve(conSentry(async (req) => {
   if (req.method !== 'POST') return json({ error: 'Método no soportado' }, 405);
   if (!WEBHOOK_SECRET) return json({ error: 'Webhook sin configurar' }, 500);
@@ -110,8 +146,9 @@ Deno.serve(conSentry(async (req) => {
     const plan = planificarEvento(evento);
     // Rastro para diagnóstico (sin datos personales): qué evento llegó y qué se decidió.
     console.log(JSON.stringify({ stripeEvento: evento.id, tipo: evento.type, plan }));
+    let empresaId: string | undefined;
     if (plan) {
-      let empresaId = plan.empresaId;
+      empresaId = plan.empresaId;
       if (!empresaId && plan.clienteStripe) {
         const { data } = await admin.from('empresas').select('id').eq('stripe_customer_id', plan.clienteStripe).maybeSingle();
         empresaId = data?.id;
@@ -132,6 +169,8 @@ Deno.serve(conSentry(async (req) => {
       if (correo) await avisarPorCorreo(admin, correo, empresaId);
       await avisarPlataforma(admin, evento, empresaId);
     }
+    // Lo último: el aviso a InGenio de los cobros (incluidas facturas sueltas que no tocan la suscripción).
+    await avisarIngenio(admin, evento, empresaId);
     return json({ ok: true });
   } catch (e) {
     // Liberar el evento para que el reintento de Stripe lo procese.
