@@ -48,3 +48,47 @@ test('sin suscripción: guardar abre la ventana para suscribirse', async ({ page
   await expect(page.getByRole('dialog', { name: 'Suscripción' })).toBeVisible();
   await expect(page.getByText('Pendiente de suscribirte')).toBeVisible();
 });
+
+// Prueba gratuita de 7 días: en curso se ve cuántos días quedan y que la primera cuota espera al final;
+// terminada, guardar abre «Tu prueba gratuita ha terminado». Todo simulado: no se guarda ni se paga nada.
+function simularSuscripcion(page: import('@playwright/test').Page, datos: Record<string, unknown>) {
+  return page.route('**/rest/v1/rpc/mi_suscripcion', (r) => r.fulfill({
+    status: 200, contentType: 'application/json',
+    body: JSON.stringify({ periodoFin: null, plan: null, cancelarAlFinal: false, tieneCliente: false, ...datos }),
+  }));
+}
+
+test('prueba gratuita en curso: días que quedan y la primera cuota al acabar', async ({ page }) => {
+  const fin = new Date(Date.now() + 5 * 86_400_000 - 3_600_000).toISOString();
+  await simularSuscripcion(page, { estado: 'prueba', estadoStripe: 'prueba', accesoHasta: fin, puedeEscribir: true });
+  await login(page);
+  await expect(page.getByText('Prueba gratuita: te quedan 5 días.')).toBeVisible({ timeout: 15_000 });
+  await page.getByRole('button', { name: /Suscribirme|Suscribirse|Suscripción/ }).first().click();
+  const panel = page.getByRole('dialog', { name: 'Suscripción' });
+  await expect(panel).toBeVisible();
+  await expect(panel.getByText('Prueba gratuita', { exact: true })).toBeVisible();
+  await expect(panel.getByText(/Te quedan 5 días/)).toBeVisible();
+  await expect(panel.getByText(/La primera cuota se cobra el/)).toBeVisible();
+});
+
+test('prueba gratuita terminada: guardar abre «Tu prueba gratuita ha terminado»', async ({ page }) => {
+  await simularSuscripcion(page, { estado: 'vencida', estadoStripe: 'prueba', accesoHasta: new Date(Date.now() - 86_400_000).toISOString(), puedeEscribir: false });
+  await page.route('**/rest/v1/clientes?select=id', (r) => (r.request().method() === 'POST'
+    ? r.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify(RECHAZO) })
+    : r.fallback()));
+  await login(page);
+  await expect(page.getByText('Tu prueba gratuita ha terminado. Puedes ver y exportar tus datos')).toBeVisible({ timeout: 15_000 });
+
+  await irA(page, 'Clientes');
+  await page.getByRole('button', { name: /Nuevo Cliente/ }).first().click();
+  const alta = page.locator('form').filter({ has: page.getByRole('button', { name: /Crear Ficha CRM/ }) });
+  await alta.getByPlaceholder('p. ej. Pilar').first().fill('Prueba');
+  await alta.getByPlaceholder('p. ej. Ramos Ortiz').first().fill('Fin De Prueba');
+  await alta.getByPlaceholder('p. ej. 12345678W o NIE').fill('12345678Z');
+  await alta.getByPlaceholder('p. ej. +34 600 000 000').fill('600000000');
+  await alta.getByRole('button', { name: /Crear Ficha CRM/ }).click();
+
+  const ventana = page.getByTestId('sin-suscripcion');
+  await expect(ventana.getByRole('heading', { name: 'Tu prueba gratuita ha terminado' })).toBeVisible();
+  await expect(ventana.getByRole('button', { name: 'Suscribirme' })).toBeVisible();
+});

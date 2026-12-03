@@ -937,6 +937,7 @@ export default function App() {
       {sinSuscripcion && !suscripcionOpen && (
         <SinSuscripcionModal
           pendiente={suscripcion?.estado === 'pendiente'}
+          pruebaTerminada={suscripcion?.estado === 'vencida' && suscripcion.estadoStripe === 'prueba'}
           esAdmin={currentUser.rol === 'admin'}
           onSuscribirme={() => { setSinSuscripcion(false); setSuscripcionOpen(true); }}
           onClose={() => setSinSuscripcion(false)}

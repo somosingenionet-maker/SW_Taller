@@ -270,10 +270,10 @@ test('acceso: pantallas de entrada con el diseño nuevo, en escritorio y en móv
   expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), 'desplazamiento horizontal en el acceso').toBe(false);
 
   await page.goto('/registro');
-  await expect(page.getByRole('heading', { name: 'Crea tu cuenta de Doonty Motor' })).toBeVisible({ timeout: 15_000 });
-  await expect(page.getByRole('button', { name: 'Crear mi cuenta' })).toBeDisabled();
+  await expect(page.getByRole('heading', { name: 'Prueba Doonty Motor gratis' })).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByRole('button', { name: 'Empezar mi prueba gratuita' })).toBeDisabled();
   await page.getByRole('checkbox').check();
-  await expect(page.getByRole('button', { name: 'Crear mi cuenta' })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Empezar mi prueba gratuita' })).toBeEnabled();
   await captura(page, 'registro-movil');
   expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), 'desplazamiento horizontal en el alta').toBe(false);
   expect(fallos, fallos.join('\n')).toEqual([]);

@@ -1,4 +1,4 @@
-// Alta autoservicio de un taller (pública, sin login): crea la empresa pendiente de suscripción y su
+// Alta autoservicio de un taller (pública, sin login): crea la empresa en prueba gratuita (7 días) y su
 // administrador, y le envía la invitación por correo para que elija su contraseña.
 //
 // - El formulario no pide contraseña: el enlace del correo la establece, y de paso demuestra que el
@@ -8,9 +8,10 @@
 // - Si algo falla a medias se deshace todo: nunca quedan empresas sin administrador.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { extraerIp, permitirPeticion } from '../_shared/rateLimit.ts';
+import { DIAS_PRUEBA } from '../_shared/stripe.ts';
 import { initSentry, conSentry, Sentry } from '../_shared/sentry.ts';
 import { esCorreoYaRegistrado, validarRegistro } from './logic.ts';
-import { enviarAvisoPlataforma } from '../_shared/avisoPlataforma.ts';
+import { enviarAvisoPlataforma, fechaCorta } from '../_shared/avisoPlataforma.ts';
 
 initSentry('registro');
 
@@ -19,7 +20,7 @@ const SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const APP_URL = (Deno.env.get('APP_URL') ?? 'https://motor.doonty.com').replace(/\/+$/, '');
 
 /** Versión de los textos legales aceptados en el alta (fecha de «Última actualización»). */
-const TERMINOS_VERSION = '2026-12-01';
+const TERMINOS_VERSION = '2026-12-03';
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -59,14 +60,15 @@ Deno.serve(conSentry(async (req) => {
   }
 
   const ahora = new Date();
+  const finPrueba = new Date(ahora.getTime() + DIAS_PRUEBA * 86400_000).toISOString();
 
   const { data: empresa, error: empresaErr } = await admin
     .from('empresas')
     .insert({
       nombre: nombreTaller, nif, correo: email,
-      // Sin prueba gratuita: la cuenta nace sin acceso de escritura hasta que se suscribe (el webhook
-      // de Stripe la activa al cobrar).
-      estado_suscripcion: 'pendiente', acceso_hasta: ahora.toISOString(),
+      // Prueba gratuita sin tarjeta: puede trabajar hasta acceso_hasta; luego queda en solo lectura
+      // hasta que se suscribe (el webhook de Stripe la activa al cobrar).
+      estado_suscripcion: 'prueba', acceso_hasta: finPrueba,
       terminos_aceptados_en: ahora.toISOString(), terminos_version: TERMINOS_VERSION,
     })
     .select('id')
@@ -108,7 +110,7 @@ Deno.serve(conSentry(async (req) => {
   await enviarAvisoPlataforma({
     asunto: `Nuevo taller registrado: ${nombreTaller}`,
     titulo: 'Se ha registrado un taller nuevo',
-    datos: [['Taller', nombreTaller], ['Persona', nombre], ['Correo', email], ['NIF', nif], ['Estado', 'Pendiente de suscribirse']],
+    datos: [['Taller', nombreTaller], ['Persona', nombre], ['Correo', email], ['NIF', nif], ['Prueba hasta', fechaCorta(finPrueba)]],
     enlace: { texto: 'Abrir Doonty Motor', url: APP_URL },
   });
 

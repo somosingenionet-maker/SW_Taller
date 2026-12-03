@@ -13,7 +13,7 @@ const TITULOS: Record<LegalPageProps['page'], string> = {
 };
 
 const CONTACTO = 'comercial@somosingenio.net';
-const ULTIMA_ACTUALIZACION = '1 de diciembre de 2026';
+const ULTIMA_ACTUALIZACION = '3 de diciembre de 2026';
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -434,12 +434,13 @@ function Terminos() {
         </p>
       </Section>
       
-      <Section title="8. Alta, precios y facturación">
+      <Section title="8. Prueba gratuita, precios y facturación">
         <p>
-          <b>Alta.</b> Al registrarte se crea tu cuenta, pero para empezar a usar la aplicación tienes que
-          suscribirte: no hay periodo de prueba gratuito. Mientras no te suscribas, o si tu suscripción
-          termina, tu cuenta queda en <b>modo solo lectura</b>: puedes ver y exportar tus datos, pero no
-          crear, modificar ni borrar nada. Conservamos los datos de una cuenta en ese modo durante 90 días,
+          <b>Prueba gratuita.</b> Al registrarte tienes 7 días de prueba con todas las funciones, sin
+          tarjeta y sin compromiso. Te avisamos por correo unos días antes de que termine. Al terminar, si
+          no te suscribes, o si más adelante tu suscripción termina, tu cuenta queda en <b>modo solo
+          lectura</b>: puedes ver y exportar tus datos, pero no crear, modificar ni borrar nada.
+          Conservamos los datos de una cuenta en ese modo durante 90 días,
           para que puedas retomarla. Antes de eliminarlos te avisamos por correo a los administradores de la
           cuenta: un primer aviso con al menos 14 días de antelación y un último aviso 7 días antes.
           Pasado ese plazo, los datos se eliminan de forma definitiva y no se pueden recuperar; para
@@ -456,7 +457,8 @@ function Terminos() {
         </p>
         <p>
           <b>Cobro.</b> La suscripción se cobra por adelantado al inicio de cada periodo y se renueva
-          automáticamente. El pago lo gestiona Stripe: InGenio no recibe ni guarda los datos de tu tarjeta.
+          automáticamente. Si te suscribes durante la prueba gratuita, la cuota de alta se cobra al
+          suscribirte y la primera mensualidad o anualidad el día que termina la prueba. El pago lo gestiona Stripe: InGenio no recibe ni guarda los datos de tu tarjeta.
           Si un cobro falla, te avisaremos y tendrás unos días para actualizar tu método de pago antes de
           que la cuenta pase a modo solo lectura.
         </p>

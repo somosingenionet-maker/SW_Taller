@@ -4,6 +4,9 @@
 /** Días de margen tras el fin del periodo pagado antes de pasar a solo lectura (cobros que tardan). */
 export const MARGEN_DIAS = 3;
 
+/** Duración de la prueba gratuita en el alta (sin tarjeta). */
+export const DIAS_PRUEBA = 7;
+
 /** Codifica un objeto anidado como espera Stripe: `line_items[0][price]=x&metadata[a]=b`. */
 export function codificarParametros(obj: Record<string, unknown>, prefijo = ''): string {
   const partes: string[] = [];
@@ -63,7 +66,7 @@ export function accesoHastaDesdeFinPeriodo(finPeriodoUnix: number, margenDias = 
   return new Date((finPeriodoUnix + margenDias * 86400) * 1000).toISOString();
 }
 
-export type EstadoSuscripcion = 'pendiente' | 'activa' | 'impago' | 'cancelada';
+export type EstadoSuscripcion = 'prueba' | 'pendiente' | 'activa' | 'impago' | 'cancelada';
 
 export function estadoDesdeStripe(status: string): EstadoSuscripcion {
   switch (status) {

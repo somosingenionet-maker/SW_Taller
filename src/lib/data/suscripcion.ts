@@ -1,6 +1,6 @@
 import { supabase } from '../supabase';
 
-export type EstadoSuscripcionUI = 'sin_limite' | 'pendiente' | 'activa' | 'impago' | 'cancelada' | 'vencida';
+export type EstadoSuscripcionUI = 'sin_limite' | 'prueba' | 'pendiente' | 'activa' | 'impago' | 'cancelada' | 'vencida';
 
 export interface Suscripcion {
   estado: EstadoSuscripcionUI;
@@ -53,8 +53,16 @@ export function avisoSuscripcion(s: Suscripcion, ahora = Date.now()): AvisoSuscr
   switch (s.estado) {
     case 'sin_limite':
       return null;
+    case 'prueba': {
+      const d = diasRestantes(s.accesoHasta, ahora);
+      return {
+        nivel: d <= 2 ? 'aviso' : 'info',
+        texto: d <= 1 ? 'Tu prueba gratuita termina hoy o mañana.' : `Prueba gratuita: te quedan ${d} días.`,
+        accion: 'suscribirse',
+      };
+    }
     case 'pendiente':
-      // Cuenta recién registrada: no hay prueba gratuita, se empieza a trabajar al suscribirse.
+      // Cuenta creada entre el 1 y el 3 de diciembre de 2026, cuando no había prueba gratuita.
       return {
         nivel: 'aviso',
         texto: 'Tu cuenta está creada. Para empezar a trabajar con Doonty Motor, suscríbete: hasta entonces puedes mirar la aplicación, pero no guardar nada.',
@@ -81,8 +89,10 @@ export function avisoSuscripcion(s: Suscripcion, ahora = Date.now()): AvisoSuscr
     case 'vencida':
       return {
         nivel: 'error',
-        texto: 'Tu suscripción ha terminado. Puedes ver y exportar tus datos, pero no modificarlos hasta que la renueves.',
-        accion: s.tieneCliente ? 'gestionar' : 'suscribirse',
+        texto: s.estadoStripe === 'prueba'
+          ? 'Tu prueba gratuita ha terminado. Puedes ver y exportar tus datos, pero no modificarlos hasta que te suscribas.'
+          : 'Tu suscripción ha terminado. Puedes ver y exportar tus datos, pero no modificarlos hasta que la renueves.',
+        accion: s.tieneCliente && s.estadoStripe !== 'prueba' ? 'gestionar' : 'suscribirse',
       };
   }
 }
@@ -126,7 +136,7 @@ export interface DatosAlta {
   web?: string;
 }
 
-/** Alta pública de un taller (queda pendiente de suscribirse). Devuelve el mensaje a mostrar. */
+/** Alta pública de un taller en prueba gratuita (7 días, sin tarjeta). Devuelve el mensaje a mostrar. */
 export async function registrarTaller(datos: DatosAlta): Promise<string> {
   const r = await invocar<{ ok: true; mensaje: string }>('registro', { ...datos });
   return r.mensaje;

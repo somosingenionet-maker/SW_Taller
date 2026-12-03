@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { CreditCard, ExternalLink, ShieldCheck, X } from 'lucide-react';
-import { abrirPortal, avisoSuscripcion, finPeriodo, iniciarCheckout, type Suscripcion } from '../lib/data/suscripcion';
+import { abrirPortal, avisoSuscripcion, diasRestantes, finPeriodo, iniciarCheckout, type Suscripcion } from '../lib/data/suscripcion';
 import { updateEmpresa } from '../lib/data/empresa';
 import type { Empresa } from '../types';
 
@@ -29,7 +29,7 @@ const entrada = 'w-full px-3 py-2 border border-slate-200 rounded-xl text-sm foc
 const fecha = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : '—');
 
 const ETIQUETA: Record<Suscripcion['estado'], string> = {
-  sin_limite: 'Cuenta sin límite', pendiente: 'Pendiente de suscribirte', activa: 'Suscripción activa',
+  sin_limite: 'Cuenta sin límite', prueba: 'Prueba gratuita', pendiente: 'Pendiente de suscribirte', activa: 'Suscripción activa',
   impago: 'Pago pendiente', cancelada: 'Suscripción cancelada', vencida: 'Acceso de solo lectura',
 };
 
@@ -64,6 +64,8 @@ export default function SuscripcionPanel({ suscripcion: s, esAdmin, empresa, onE
     }
   });
   const aviso = avisoSuscripcion(s);
+  // Le quedan al menos 49 h de prueba: la primera cuota se cobra al acabarla (ver finPruebaParaCheckout en billing).
+  const pruebaSigue = s.estado === 'prueba' && !!s.accesoHasta && Date.parse(s.accesoHasta) - Date.now() >= 49 * 3_600_000;
   const puedePagar = s.estado !== 'sin_limite' && !(s.estadoStripe === 'activa' && s.tieneCliente && s.estado !== 'vencida');
 
   // El error sale justo encima del botón pulsado, que es donde está mirando el taller.
@@ -90,12 +92,13 @@ export default function SuscripcionPanel({ suscripcion: s, esAdmin, empresa, onE
 
         <div className="border border-slate-200 rounded-2xl p-4 space-y-1">
           <p className="text-sm font-bold text-slate-800">{ETIQUETA[s.estado]}</p>
+          {s.estado === 'prueba' && <p className="text-xs text-slate-500">Te quedan {diasRestantes(s.accesoHasta)} días (hasta el {fecha(s.accesoHasta)}).</p>}
           {s.estado === 'activa' && finPeriodo(s) && (
             <p className="text-xs text-slate-500">
               {s.plan ? `Plan ${s.plan}. ` : ''}{s.cancelarAlFinal ? 'Termina el' : 'Próxima renovación:'} {fecha(finPeriodo(s))}.
             </p>
           )}
-          {aviso && <p className={`text-xs ${aviso.nivel === 'error' ? 'text-rose-600' : aviso.nivel === 'aviso' ? 'text-amber-700' : 'text-slate-500'}`}>{aviso.texto}</p>}
+          {aviso && !(s.estado === 'prueba' && aviso.nivel === 'info') && <p className={`text-xs ${aviso.nivel === 'error' ? 'text-rose-600' : aviso.nivel === 'aviso' ? 'text-amber-700' : 'text-slate-500'}`}>{aviso.texto}</p>}
         </div>
 
         {!esAdmin ? (
@@ -117,9 +120,12 @@ export default function SuscripcionPanel({ suscripcion: s, esAdmin, empresa, onE
                     </button>
                   ))}
                 </div>
-                {!s.tieneCliente && (
+                {!s.tieneCliente && (pruebaSigue ? (
+                  // Igual que billing (finPruebaParaCheckout): con 49 h o más de prueba, la primera cuota espera.
+                  <p className="text-xs text-slate-500">Hoy solo se cobra la <b>cuota de alta de 199&nbsp;€ + IVA</b> (una sola vez). La primera cuota se cobra el <b>{fecha(s.accesoHasta)}</b>, cuando acaba tu prueba: no pierdes los días que te quedan.</p>
+                ) : (
                   <p className="text-xs text-slate-500">La primera factura incluye además la <b>cuota de alta de 199&nbsp;€ + IVA</b>, una sola vez.</p>
-                )}
+                ))}
                 <div className="border border-slate-200 rounded-2xl p-3 space-y-2">
                   <div className="flex items-center justify-between">
                     <p className="text-xs font-bold text-slate-700">Datos de facturación</p>
