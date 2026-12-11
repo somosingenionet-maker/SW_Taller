@@ -10,8 +10,8 @@ test('firma del presupuesto: el botón solo se habilita con acuerdo, nombre y un
   await page.setViewportSize({ width: 1440, height: 1100 });
   await login(page);
   await irA(page, 'En el taller');
-  const buscada = page.waitForResponse((r) => r.url().includes('/rpc/buscar_ordenes') && (r.request().postData() ?? '').includes('OT-TST-03'), { timeout: 15000 });
-  await page.getByPlaceholder('Buscar por número, matrícula o cliente...').fill('OT-TST-03');
+  const buscada = page.waitForResponse((r) => r.url().includes('/rpc/buscar_ordenes') && (r.request().postData() ?? '').includes('OT-2026-028'), { timeout: 15000 });
+  await page.getByPlaceholder('Buscar por número, matrícula o cliente...').fill('OT-2026-028');
   await buscada;
   await page.locator('table tbody tr').first().click();
   const bloque = page.getByTestId('firmas-orden');

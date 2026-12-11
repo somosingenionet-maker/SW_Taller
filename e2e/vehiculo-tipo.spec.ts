@@ -2,8 +2,8 @@ import { test, expect, type Page } from '@playwright/test';
 import { login, irA } from './helpers';
 
 // Tipo de vehículo (turismo / furgoneta de mercancías): se edita en la ficha y decide cada cuánto se propone la ITV.
-// Usa el coche de prueba 9002TST (turismo de 2020) y lo deja como estaba al terminar.
-const MATRICULA = '9002TST';
+// Usa el Renault Clio 2937KBR del taller de demostración (veh-test-02, turismo de 2020) y lo deja como estaba al terminar.
+const MATRICULA = '2937KBR';
 
 async function ponerTipo(page: Page, tipo: 'turismo' | 'furgoneta') {
   // La ficha abierta tapa la lista: se cierra antes de pulsar «Editar» en la fila.

@@ -5,7 +5,7 @@ import { login, irA, abrirDesdeCuenta, menuPrincipal } from './helpers';
 // la contraseña se cambia desde dentro. Ningún test deja datos: los guardados que se lanzan aquí
 // están pensados para FALLAR (matrícula repetida, red cortada, contraseña actual equivocada).
 
-const MATRICULA_EXISTENTE = '9001TST'; // vehículo sembrado en el tenant de pruebas
+const MATRICULA_EXISTENTE = '4821LMP'; // Seat León del taller de demostración (veh-test-01)
 
 test('Vehículos: una matrícula repetida se explica y la ventana no se cierra', async ({ page }) => {
   await login(page);

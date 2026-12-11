@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precios de Doonty Motor – Un solo plan, todo incluido</title>
+<meta name="description" content="Doonty Motor: 69,90 € al mes + IVA o 754,92 € al año + IVA, con usuarios ilimitados y todas las funciones incluidas. Sin permanencia en el plan mensual.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --naranja:#E8590C; --naranja-2:#FF7A2F; --naranja-suave:#FFE8DA;
+  --noche:#0B0F1A; --noche-2:#121829; --noche-3:#1B2338;
+  --tinta:#0F172A; --gris:#5B6475; --linea:#E6E8EE; --papel:#FAF7F2; --blanco:#fff;
+  --radio:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Figtree,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--tinta);background:var(--papel);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.contenedor{width:min(1200px,100% - 32px);margin-inline:auto}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;line-height:1.05;letter-spacing:-.02em}
+.resaltado{background:linear-gradient(90deg,var(--naranja),var(--naranja-2) 60%,#FFB36B);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;gap:.55em;font-weight:700;font-size:1rem;padding:.95em 1.5em;border-radius:999px;transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap;cursor:pointer;border:0}
+.btn:hover{transform:translateY(-2px)}
+.btn-pri{background:linear-gradient(135deg,var(--naranja),var(--naranja-2));color:#fff;box-shadow:0 10px 30px -8px rgba(232,89,12,.65),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-pri:hover{box-shadow:0 16px 40px -8px rgba(232,89,12,.8)}
+.btn-sec{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px)}
+.btn-sec:hover{background:rgba(255,255,255,.14)}
+.btn-osc{background:var(--tinta);color:#fff}
+.btn svg{width:1.15em;height:1.15em}
+
+/* Cabecera */
+.cabecera{position:fixed;inset:14px 0 auto;z-index:50}
+.cabecera .barra{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 20px;border-radius:999px;background:rgba(11,15,26,.62);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .3s}
+.cabecera.solida .barra{background:rgba(11,15,26,.9)}
+.marca{display:flex;align-items:center;gap:10px;color:#fff;font-family:"Bricolage Grotesque";font-weight:800;font-size:1.25rem}
+.marca img{width:28px;height:28px}
+.marca span{font-weight:500;opacity:.75}
+.menu{display:flex;align-items:center;gap:26px;color:rgba(255,255,255,.78);font-weight:600;font-size:.95rem}
+.menu a:hover{color:#fff}
+.cabecera .acciones{display:flex;gap:8px;align-items:center}
+.cabecera .btn{padding:.7em 1.2em;font-size:.92rem}
+.enlace-entrar{color:#fff;font-weight:600;font-size:.92rem;padding:.7em 1em}
+@media (max-width:860px){.menu{display:none}.enlace-entrar{display:none}}
+
+/* Héroe */
+.heroe{position:relative;background:var(--noche);color:#fff;padding:150px 0 110px;overflow:hidden;isolation:isolate}
+.heroe::before{content:"";position:absolute;inset:0;z-index:-2;background:
+  radial-gradient(60% 50% at 50% 0%,rgba(232,89,12,.45),transparent 70%),
+  radial-gradient(40% 40% at 90% 30%,rgba(255,122,47,.18),transparent 70%),
+  radial-gradient(35% 35% at 5% 60%,rgba(99,102,241,.14),transparent 70%)}
+.heroe::after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(70% 60% at 50% 20%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(70% 60% at 50% 20%,#000 30%,transparent 80%)}
+.heroe-texto{text-align:center;max-width:900px;margin-inline:auto}
+.etiqueta{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:.88rem;font-weight:600;color:rgba(255,255,255,.88)}
+.etiqueta b{background:var(--naranja);color:#fff;border-radius:999px;padding:2px 9px;font-size:.75rem;letter-spacing:.04em}
+.heroe h1{font-size:clamp(2.6rem,7vw,5.4rem);font-weight:800;margin:22px 0 20px}
+.heroe p.sub{font-size:clamp(1.05rem,2vw,1.3rem);color:rgba(255,255,255,.75);max-width:720px;margin-inline:auto}
+.heroe .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.garantias{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:22px;color:rgba(255,255,255,.62);font-size:.9rem;font-weight:500}
+.garantias span{display:inline-flex;align-items:center;gap:6px}
+.garantias svg{width:16px;height:16px;color:var(--naranja-2)}
+
+/* Vídeo */
+.escena-video{position:relative;margin:64px auto 0;max-width:1080px;z-index:2}
+.escena-video::before{content:"";position:absolute;inset:8% 6% -6%;background:radial-gradient(closest-side,rgba(232,89,12,.55),transparent);filter:blur(40px);z-index:-1}
+.navegador{border-radius:18px;background:#1A2133;border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 100px -30px rgba(0,0,0,.8);overflow:hidden}
+.navegador .barra-nav{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#141a29;border-bottom:1px solid rgba(255,255,255,.06)}
+.navegador .barra-nav i{width:11px;height:11px;border-radius:50%;background:#3a4256}
+.navegador .barra-nav i:nth-child(1){background:#ff5f57}.navegador .barra-nav i:nth-child(2){background:#febc2e}.navegador .barra-nav i:nth-child(3){background:#28c840}
+.navegador .url{margin-left:12px;flex:1;max-width:340px;background:rgba(255,255,255,.06);border-radius:8px;padding:4px 12px;font-size:.78rem;color:rgba(255,255,255,.55)}
+.marco-video{position:relative;aspect-ratio:16/9;background:#000}
+.marco-video video{width:100%;height:100%;object-fit:cover}
+.sonido{position:absolute;right:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:0;background:rgba(11,15,26,.75);color:#fff;font:600 .9rem Figtree,sans-serif;cursor:pointer;backdrop-filter:blur(8px);transition:background .2s}
+.sonido:hover{background:var(--naranja)}
+.sonido svg{width:18px;height:18px}
+.chip{position:absolute;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:16px;background:#fff;color:var(--tinta);font-weight:700;font-size:.9rem;box-shadow:0 20px 40px -12px rgba(0,0,0,.45);animation:flotar 6s ease-in-out infinite}
+.chip small{display:block;font-weight:500;color:var(--gris);font-size:.78rem}
+.chip .ico{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none}
+.chip .ico svg{width:20px;height:20px}
+.chip-1{left:-46px;top:22%}.chip-2{right:-40px;top:12%;animation-delay:-2s}.chip-3{right:-30px;bottom:14%;animation-delay:-4s}
+@keyframes flotar{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media (max-width:1180px){.chip-1{left:-10px}.chip-2,.chip-3{right:-10px}}
+@media (max-width:760px){.chip{display:none}.escena-video{margin-top:44px}
+  .escena-video.vertical{max-width:330px}
+  .escena-video.vertical .barra-nav{display:none}
+  .escena-video.vertical .navegador{border-radius:30px;padding:8px;background:#05070d}
+  .escena-video.vertical .marco-video{aspect-ratio:9/16;border-radius:23px;overflow:hidden}}
+
+/* Cinta */
+.cinta{background:var(--naranja);color:#fff;padding:16px 0;overflow:hidden;transform:rotate(-1.5deg);margin:-28px -20px 0;position:relative;z-index:3;box-shadow:0 10px 30px -10px rgba(232,89,12,.6)}
+.cinta .pista{display:flex;gap:44px;width:max-content;animation:desplazar 40s linear infinite;font-family:"Bricolage Grotesque";font-weight:700;font-size:1.25rem;white-space:nowrap}
+.cinta .pista span{display:inline-flex;align-items:center;gap:44px}
+.cinta .pista span::after{content:"✦";opacity:.7}
+@keyframes desplazar{to{transform:translateX(-50%)}}
+
+/* Cifras */
+.cifras{padding:90px 0 30px}
+.cifras .rejilla{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cifra{background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:26px}
+.cifra b{display:block;font-family:"Bricolage Grotesque";font-weight:800;font-size:2.6rem;line-height:1;color:var(--naranja);margin-bottom:8px}
+.cifra span{color:var(--gris);font-weight:500}
+@media (max-width:900px){.cifras .rejilla{grid-template-columns:repeat(2,1fr)}}
+
+/* Secciones de funciones */
+.seccion{padding:90px 0}
+.titulo-seccion{text-align:center;max-width:760px;margin:0 auto 60px}
+.antetitulo{display:inline-block;font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--naranja);background:var(--naranja-suave);padding:6px 12px;border-radius:999px;margin-bottom:16px}
+.titulo-seccion h2{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:800}
+.titulo-seccion p{color:var(--gris);font-size:1.15rem;margin-top:14px}
+.funcion{display:grid;grid-template-columns:1fr 1.25fr;gap:60px;align-items:center;margin-bottom:120px}
+.funcion:last-child{margin-bottom:0}
+.funcion.inversa{grid-template-columns:1.25fr 1fr}
+.funcion.inversa .texto{order:2}
+.funcion .num{font-family:"Bricolage Grotesque";font-weight:800;color:var(--naranja);font-size:1rem;letter-spacing:.08em}
+.funcion h3{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800;margin:10px 0 14px}
+.funcion p{color:var(--gris);font-size:1.1rem}
+.funcion ul{list-style:none;margin-top:22px;display:grid;gap:12px}
+.funcion li{display:flex;gap:12px;align-items:flex-start;font-weight:600}
+.funcion li::before{content:"";flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--naranja-suave) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E8590C' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/13px no-repeat}
+.captura{position:relative;border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--linea);box-shadow:0 30px 70px -30px rgba(15,23,42,.35),0 0 0 8px rgba(255,255,255,.6)}
+.captura img{width:100%}
+.visual{position:relative}
+.visual::before{content:"";position:absolute;inset:-30px;background:radial-gradient(closest-side,rgba(232,89,12,.16),transparent);z-index:-1}
+.movil{position:absolute;width:31%;bottom:-36px;right:-18px;border-radius:30px;padding:8px;background:#0B0F1A;box-shadow:0 30px 60px -20px rgba(15,23,42,.55)}
+.movil img{border-radius:23px}
+.moviles{display:flex;gap:22px;justify-content:center;align-items:flex-start}
+.moviles .movil{position:static;width:44%;max-width:270px}
+.moviles .movil:nth-child(2){margin-top:60px}
+@media (max-width:900px){
+  .funcion,.funcion.inversa{grid-template-columns:1fr;gap:34px;margin-bottom:90px}
+  .funcion.inversa .texto{order:0}
+  .movil{right:-6px;width:34%}
+}
+
+/* Bloque oscuro «y además» */
+.oscuro{background:var(--noche);color:#fff;position:relative;overflow:hidden}
+.oscuro::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 50% at 80% 0%,rgba(232,89,12,.3),transparent 70%)}
+.oscuro .titulo-seccion p{color:rgba(255,255,255,.65)}
+.oscuro .antetitulo{background:rgba(232,89,12,.18);color:var(--naranja-2)}
+.extras{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.extra{padding:26px;border-radius:var(--radio);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);transition:transform .25s,border-color .25s}
+.extra:hover{transform:translateY(-4px);border-color:rgba(255,122,47,.6)}
+.extra .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--naranja),var(--naranja-2));margin-bottom:18px;box-shadow:0 10px 24px -8px rgba(232,89,12,.7)}
+.extra .ico svg{width:23px;height:23px;color:#fff}
+.extra h3{font-size:1.2rem;font-weight:700;margin-bottom:6px}
+.extra p{color:rgba(255,255,255,.62);font-size:.95rem}
+@media (max-width:1000px){.extras{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:540px){.extras{grid-template-columns:1fr}}
+
+/* Pasos */
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:paso}
+.paso{position:relative;background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:34px 28px}
+.paso::before{counter-increment:paso;content:counter(paso);display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--tinta);color:#fff;font-family:"Bricolage Grotesque";font-weight:800;font-size:1.4rem;margin-bottom:20px}
+.paso:nth-child(2)::before{background:var(--naranja)}
+.paso h3{font-size:1.35rem;margin-bottom:8px}
+.paso p{color:var(--gris)}
+@media (max-width:900px){.pasos{grid-template-columns:1fr}}
+
+/* Precio */
+.precio-caja{display:grid;grid-template-columns:1.1fr 1fr;gap:0;border-radius:30px;overflow:hidden;background:#fff;border:1px solid var(--linea);box-shadow:0 40px 80px -40px rgba(15,23,42,.35)}
+.precio-izq{padding:48px;background:var(--noche);color:#fff;position:relative;overflow:hidden}
+.precio-izq::before{content:"";position:absolute;width:420px;height:420px;right:-160px;top:-160px;background:radial-gradient(closest-side,rgba(232,89,12,.55),transparent)}
+.precio-izq h3{font-size:1.6rem;position:relative}
+.importe{position:relative;display:flex;align-items:baseline;gap:8px;margin:22px 0 6px}
+.importe b{font-family:"Bricolage Grotesque";font-weight:800;font-size:clamp(3.4rem,8vw,5rem);line-height:1}
+.importe span{color:rgba(255,255,255,.65);font-weight:600}
+.precio-izq .nota{position:relative;color:rgba(255,255,255,.65);font-size:.95rem}
+.precio-izq .nota strong{color:#fff}
+.precio-izq .ctas{position:relative;display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.precio-der{padding:48px}
+.precio-der h4{font-family:"Bricolage Grotesque";font-size:1.2rem;margin-bottom:18px}
+.precio-der ul{list-style:none;display:grid;gap:13px}
+.precio-der li{display:flex;gap:12px;font-weight:600}
+.precio-der li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--naranja-suave);color:var(--naranja);font-weight:800;font-size:.8rem}
+@media (max-width:900px){.precio-caja{grid-template-columns:1fr}.precio-izq,.precio-der{padding:32px 24px}}
+
+/* Llamada final */
+.final{padding:0 0 90px}
+.final .caja{position:relative;overflow:hidden;border-radius:32px;padding:70px 32px;text-align:center;color:#fff;background:linear-gradient(135deg,#C2410C,var(--naranja) 45%,var(--naranja-2))}
+.final .caja::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.18) 1.5px,transparent 1.5px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000,transparent);-webkit-mask-image:linear-gradient(180deg,#000,transparent)}
+.final h2{position:relative;font-size:clamp(2rem,5vw,3.6rem);font-weight:800}
+.final p{position:relative;font-size:1.2rem;opacity:.9;margin:14px auto 30px;max-width:620px}
+.final .ctas{position:relative;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.final .btn-blanco{background:#fff;color:var(--naranja)}
+.final .btn-borde{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}
+
+/* Pie */
+.pie{background:var(--noche);color:rgba(255,255,255,.6);padding:40px 0;font-size:.92rem}
+.pie .fila{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.pie a:hover{color:#fff}
+.pie .marca{font-size:1.1rem}
+
+/* Animación al aparecer */
+.aparece{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.aparece.visto{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.aparece{opacity:1;transform:none}}
+.pie-menu{display:flex;gap:18px;flex-wrap:wrap;font-weight:600}
+.menu-movil{display:none}
+@media (max-width:860px){.menu-movil{display:flex;justify-content:center;gap:6px;margin-top:8px}.menu-movil a{padding:6px 12px;border-radius:999px;background:rgba(11,15,26,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.85);font-weight:600;font-size:.84rem}}
+
+/* Componentes de las páginas interiores (se añaden a los estilos de la portada) */
+button{font:inherit}
+.menu a.activo{color:#fff;position:relative}
+.menu a.activo::after{content:"";position:absolute;left:50%;bottom:-8px;width:5px;height:5px;border-radius:50%;background:var(--naranja-2);transform:translateX(-50%)}
+.menu-movil{display:none}
+@media (max-width:860px){
+  .menu-movil{display:flex;justify-content:center;gap:6px;margin-top:8px}
+  .menu-movil a{padding:6px 12px;border-radius:999px;background:rgba(11,15,26,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.85);font-weight:600;font-size:.84rem}
+  .menu-movil a.activo{background:var(--naranja);border-color:var(--naranja);color:#fff}
+}
+.heroe.pagina{padding:150px 0 100px}
+.heroe.pagina h1{font-size:clamp(2.5rem,6.2vw,4.8rem)}
+@media (max-width:860px){.heroe.pagina{padding-top:170px}}
+.marco-img img{width:100%;display:block}
+.enlace{color:var(--naranja);font-weight:700;border-bottom:2px solid rgba(232,89,12,.25)}
+.enlace:hover{border-color:var(--naranja)}
+.moviles.uno .movil{width:62%;max-width:300px}
+
+/* Preguntas frecuentes */
+.faq{max-width:840px;margin:0 auto;display:grid;gap:12px}
+.faq details{background:#fff;border:1px solid var(--linea);border-radius:18px;transition:box-shadow .2s,border-color .2s}
+.faq details[open]{border-color:rgba(232,89,12,.35);box-shadow:0 18px 40px -24px rgba(15,23,42,.35)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 24px;font-weight:700;font-size:1.08rem;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--naranja-suave);color:var(--naranja);font-size:1.3rem;font-weight:700;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 24px 22px;color:var(--gris);font-size:1.02rem}
+
+/* Precio */
+.conmutador{display:flex;justify-content:center;margin-bottom:34px}
+.conmutador .caja-con{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:#fff;border:1px solid var(--linea);box-shadow:0 10px 30px -20px rgba(15,23,42,.4)}
+.conmutador button{border:0;background:transparent;color:var(--gris);padding:10px 22px;border-radius:999px;font-weight:700;font-size:.98rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s}
+.conmutador button:hover{background:var(--papel);color:var(--tinta)}
+.conmutador button.activo{background:var(--tinta);color:#fff}
+.conmutador .ahorro{background:var(--naranja);color:#fff;border-radius:999px;padding:2px 8px;font-size:.75rem}
+.precio-der ul.dos{grid-template-columns:1fr 1fr;column-gap:22px}
+@media (max-width:560px){.precio-der ul.dos{grid-template-columns:1fr}}
+.alta{position:relative;margin-top:18px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:.93rem;color:rgba(255,255,255,.75)}
+.alta strong{color:#fff}
+.motivos{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:900px){.motivos{grid-template-columns:1fr}}
+
+/* Contacto */
+.contactos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:-70px;position:relative;z-index:4}
+.contacto-tarjeta{display:block;background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:28px;box-shadow:0 30px 60px -36px rgba(15,23,42,.45);transition:transform .25s,border-color .25s}
+a.contacto-tarjeta:hover{transform:translateY(-4px);border-color:rgba(232,89,12,.5)}
+.contacto-tarjeta .ico{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--naranja),var(--naranja-2));color:#fff;margin-bottom:18px;box-shadow:0 10px 24px -8px rgba(232,89,12,.7)}
+.contacto-tarjeta .ico svg{width:24px;height:24px}
+.contacto-tarjeta span{display:block;color:var(--gris);font-weight:600;font-size:.9rem}
+.contacto-tarjeta b{display:block;font-family:"Bricolage Grotesque";font-size:1.35rem;margin-top:2px}
+.contacto-tarjeta small{display:block;color:var(--gris);margin-top:8px;font-size:.92rem}
+@media (max-width:900px){.contactos{grid-template-columns:1fr;margin-top:-50px}}
+.dos-col{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:start}
+@media (max-width:900px){.dos-col{grid-template-columns:1fr;gap:36px}}
+.demo-caja{border-radius:28px;padding:40px;background:var(--noche);color:#fff;position:relative;overflow:hidden}
+.demo-caja::before{content:"";position:absolute;width:380px;height:380px;right:-150px;top:-150px;background:radial-gradient(closest-side,rgba(232,89,12,.55),transparent)}
+.demo-caja h2{position:relative;font-size:clamp(1.8rem,3.4vw,2.4rem);font-weight:800}
+.demo-caja>p{position:relative;color:rgba(255,255,255,.7);margin:12px 0 24px}
+.demo-caja ol{position:relative;list-style:none;display:grid;gap:16px;counter-reset:demo;margin-bottom:28px}
+.demo-caja li{display:flex;gap:14px;align-items:flex-start;color:rgba(255,255,255,.85)}
+.demo-caja li::before{counter-increment:demo;content:counter(demo);flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--naranja);color:#fff;font-family:"Bricolage Grotesque";font-weight:800}
+.demo-caja li b{color:#fff}
+.demo-caja .ctas{position:relative;display:flex;gap:10px;flex-wrap:wrap}
+.dos-col .faq{max-width:none}
+.dos-col h3.sub-titulo{font-size:1.6rem;margin-bottom:18px}
+.sobre{max-width:720px;margin:0 auto;text-align:center;color:var(--gris);font-size:1.05rem}
+
+/* Pie con enlaces */
+.pie-menu{display:flex;gap:18px;flex-wrap:wrap;font-weight:600}
+</style>
+</head>
+<body>
+<header class="cabecera" id="cabecera">
+  <div class="contenedor barra">
+    <a class="marca" href="https://doonty.com/"><img src="medios/logo-doonty.svg" alt="">Doonty <span>Motor</span></a>
+    <nav class="menu" aria-label="Principal"><a href="https://doonty.com/doonty-motor/">Funciones</a><a href="https://doonty.com/precios/" class="activo" aria-current="page">Precio</a><a href="https://doonty.com/contacto/">Contacto</a></nav>
+    <div class="acciones">
+      <a class="enlace-entrar" href="https://motor.doonty.com">Entrar</a>
+      <a class="btn btn-pri" href="https://motor.doonty.com/registro">Prueba gratis</a>
+    </div>
+  </div>
+  <nav class="menu-movil contenedor" aria-label="Secciones"><a href="https://doonty.com/doonty-motor/">Funciones</a><a href="https://doonty.com/precios/" class="activo" aria-current="page">Precio</a><a href="https://doonty.com/contacto/">Contacto</a><a href="https://motor.doonty.com">Entrar</a></nav>
+</header>
+<section class="heroe pagina">
+  <div class="contenedor">
+    <div class="heroe-texto">
+      <span class="etiqueta"><b>PRECIO</b> Claro desde el primer día</span>
+      <h1>Un solo plan. <span class="resaltado">Todo incluido.</span></h1>
+      <p class="sub">Sin planes recortados ni funciones escondidas detrás de un precio más caro. Usuarios, mecánicos y órdenes ilimitados.</p>
+      <div class="garantias">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>7 días gratis, sin tarjeta</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>Sin permanencia en el plan mensual</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>10 % de descuento en el anual</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>Te pasamos tus datos</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" id="precio">
+  <div class="contenedor">
+    <div class="conmutador aparece">
+      <div class="caja-con" role="group" aria-label="Forma de pago">
+        <button type="button" class="activo" data-plan="mes" aria-pressed="true">Mensual</button>
+        <button type="button" data-plan="ano" aria-pressed="false">Anual <span class="ahorro">-10 %</span></button>
+      </div>
+    </div>
+    <div class="precio-caja aparece">
+      <div class="precio-izq">
+        <h3>Doonty Motor</h3>
+        <div class="importe"><b id="importe">69,90 €</b><span id="periodo">/mes + IVA</span></div>
+        <p class="nota" id="notaPlan">Facturación mensual. Sin permanencia: cancelas cuando quieras.</p>
+        <div class="alta"><strong>Cuota de alta: 199 € + IVA</strong>, una sola vez, en los dos planes. Incluye el alta de la cuenta, el paso de tus datos si lo necesitas y la formación para ti y tu equipo.</div>
+        <div class="ctas">
+          <a class="btn btn-pri" href="https://motor.doonty.com/registro">Prueba 7 días gratis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-sec" href="https://doonty.com/contacto/">Pide una demostración</a>
+        </div>
+      </div>
+      <div class="precio-der">
+        <h4>Incluye todo esto</h4>
+        <ul class="dos">
+          <li>Usuarios y mecánicos ilimitados</li>
+          <li>Órdenes de trabajo ilimitadas</li>
+          <li>Facturación preparada para VeriFactu</li>
+          <li>Portal del cliente</li>
+          <li>App del mecánico</li>
+          <li>Inspección con fotos y pre-ITV</li>
+          <li>Agenda y reserva de cita online</li>
+          <li>Avisos de ITV, seguro, impuesto y aceite</li>
+          <li>Inventario y compras</li>
+          <li>Rentabilidad del taller</li>
+          <li>Exportación para tu gestoría</li>
+          <li>Soporte por email y WhatsApp</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion oscuro">
+  <div class="contenedor">
+    <div class="titulo-seccion aparece">
+      <span class="antetitulo">Por qué este precio</span>
+      <h2>Pagas por un software <span class="resaltado">completo</span></h2>
+      <p>Muchas alternativas son programas antiguos de escritorio, más baratos pero sin facturación preparada para VeriFactu, que será obligatoria por ley. Con Doonty Motor ya la tienes.</p>
+    </div>
+    <div class="motivos">
+      <div class="extra aparece"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></div><h3>Nada recortado</h3><p>Preferimos un precio único con todo antes que quitarte el portal del cliente o los avisos para enseñarte un número más bajo.</p></div>
+      <div class="extra aparece"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Preparado para la ley</h3><p>Numeración protegida, encadenamiento entre facturas y código QR desde la primera factura.</p></div>
+      <div class="extra aparece"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div><h3>Siempre al día</h3><p>Las mejoras llegan solas, sin instalar actualizaciones ni pagar versiones nuevas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="contenedor">
+    <div class="titulo-seccion aparece">
+      <span class="antetitulo">Preguntas frecuentes</span>
+      <h2>Sobre el <span class="resaltado">precio</span></h2>
+    </div>
+    <div class="faq"><details class="aparece"><summary>¿Puedo probarlo antes de pagar?</summary><p>Sí: 7 días gratis con todas las funciones, sin tarjeta y sin compromiso. Si te suscribes durante la prueba, la cuota de alta se cobra al suscribirte y la primera mensualidad el día que acaba la prueba, así no pierdes ningún día. Si no te suscribes, tu cuenta queda en solo lectura: no se te cobra nada.</p></details>
+<details class="aparece"><summary>¿Hay permanencia si pago mensual?</summary><p>No. El plan mensual no tiene permanencia: puedes cancelar cuando quieras. El plan anual se paga por adelantado con el 10 % de descuento aplicado.</p></details>
+<details class="aparece"><summary>¿Qué incluye exactamente la cuota de alta de 199 €?</summary><p>El alta de tu cuenta, el paso de tus datos actuales si lo necesitas (clientes, vehículos e histórico si lo tienes en Excel u otro programa) y una sesión de formación para ti y tu equipo. Se paga una sola vez, tanto en el plan mensual como en el anual.</p></details>
+<details class="aparece"><summary>¿Por qué no hay un plan más barato con menos funciones?</summary><p>Porque preferimos venderte el software completo a un precio único, en vez de quitarte funciones importantes (como el portal del cliente o los avisos automáticos) para ofrecerte un número más bajo.</p></details>
+<details class="aparece"><summary>¿Qué pasa si tengo varios talleres o sedes?</summary><p>Hoy cada sede funciona como una cuenta independiente. Si gestionas varios talleres, escríbenos desde <a class="enlace" href="https://doonty.com/contacto/">Contacto</a> y vemos condiciones para tu caso.</p></details>
+<details class="aparece"><summary>¿Puedo cancelar cuando quiera?</summary><p>Sí, sin permanencia en el plan mensual. Si cancelas, puedes pedirnos la exportación de tus datos.</p></details></div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="contenedor">
+    <div class="caja aparece">
+      <h2>¿Tienes dudas antes de decidir?</h2>
+      <p>Escríbenos y te lo explicamos con tu caso concreto, sin compromiso.</p>
+      <div class="ctas">
+        <a class="btn btn-blanco" href="https://motor.doonty.com/registro">Prueba 7 días gratis</a>
+        <a class="btn btn-borde" href="https://doonty.com/contacto/">Hablar con nosotros</a>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="pie">
+  <div class="contenedor fila">
+    <a class="marca" href="https://doonty.com/"><img src="medios/logo-doonty.svg" alt="">Doonty</a>
+    <span>© 2026 Doonty · Desarrollado con asistencia de IA</span>
+    <span><a href="mailto:hola@doonty.com">hola@doonty.com</a> · <a href="tel:+34696722198">+34 696 722 198</a></span>
+  </div>
+</footer>
+<script>
+(function(){
+  var cab=document.getElementById('cabecera');
+  addEventListener('scroll',function(){cab.classList.toggle('solida',scrollY>40)},{passive:true});
+  var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visto');obs.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.aparece').forEach(function(el){obs.observe(el)});
+  var planes={mes:['69,90 €','/mes + IVA','Facturación mensual. Sin permanencia: cancelas cuando quieras.'],ano:['754,92 €','/año + IVA','Se paga por adelantado. Equivale a 62,91 € al mes: ahorras 83,88 € al año.']};
+  var bs=document.querySelectorAll('.conmutador button');
+  bs.forEach(function(b){b.addEventListener('click',function(){var p=planes[b.getAttribute('data-plan')];
+    bs.forEach(function(o){o.classList.toggle('activo',o===b);o.setAttribute('aria-pressed',o===b)});
+    document.getElementById('importe').textContent=p[0];document.getElementById('periodo').textContent=p[1];document.getElementById('notaPlan').textContent=p[2];});});
+})();
+</script>
+</body>
+</html>

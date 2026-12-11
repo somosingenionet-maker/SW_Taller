@@ -4,8 +4,8 @@ import { login, irA } from './helpers';
 // Revisión pre-ITV: una orden marcada «Viene a pasar la ITV» lleva la etiqueta Pre-ITV y su inspección propone
 // la plantilla Pre-ITV (puntos del manual de las estaciones ITV); al entregarla pregunta por la nueva fecha de ITV.
 // La orden de prueba se borra al final. Por defecto se entrega «sin anotar» para no tocar la ITV del coche de prueba;
-// con E2E_ITV_ANOTAR=1 se anota de verdad (después hay que devolver la fecha del coche 9002TST).
-const MATRICULA_PRUEBA = '9002TST';
+// con E2E_ITV_ANOTAR=1 se anota de verdad (después hay que devolver la ITV del coche 2937KBR a 2027-02-18).
+const MATRICULA_PRUEBA = '2937KBR';
 
 test('pre-ITV: la orden marcada usa la plantilla Pre-ITV en la inspección', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });

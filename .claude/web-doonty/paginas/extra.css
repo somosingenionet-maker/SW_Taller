@@ -1,0 +1,69 @@
+/* Componentes de las páginas interiores (se añaden a los estilos de la portada) */
+button{font:inherit}
+.menu a.activo{color:#fff;position:relative}
+.menu a.activo::after{content:"";position:absolute;left:50%;bottom:-8px;width:5px;height:5px;border-radius:50%;background:var(--naranja-2);transform:translateX(-50%)}
+.menu-movil{display:none}
+@media (max-width:860px){
+  .menu-movil{display:flex;justify-content:center;gap:6px;margin-top:8px}
+  .menu-movil a{padding:6px 12px;border-radius:999px;background:rgba(11,15,26,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.85);font-weight:600;font-size:.84rem}
+  .menu-movil a.activo{background:var(--naranja);border-color:var(--naranja);color:#fff}
+}
+.heroe.pagina{padding:150px 0 100px}
+.heroe.pagina h1{font-size:clamp(2.5rem,6.2vw,4.8rem)}
+@media (max-width:860px){.heroe.pagina{padding-top:170px}}
+.marco-img img{width:100%;display:block}
+.enlace{color:var(--naranja);font-weight:700;border-bottom:2px solid rgba(232,89,12,.25)}
+.enlace:hover{border-color:var(--naranja)}
+.moviles.uno .movil{width:62%;max-width:300px}
+
+/* Preguntas frecuentes */
+.faq{max-width:840px;margin:0 auto;display:grid;gap:12px}
+.faq details{background:#fff;border:1px solid var(--linea);border-radius:18px;transition:box-shadow .2s,border-color .2s}
+.faq details[open]{border-color:rgba(232,89,12,.35);box-shadow:0 18px 40px -24px rgba(15,23,42,.35)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 24px;font-weight:700;font-size:1.08rem;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--naranja-suave);color:var(--naranja);font-size:1.3rem;font-weight:700;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 24px 22px;color:var(--gris);font-size:1.02rem}
+
+/* Precio */
+.conmutador{display:flex;justify-content:center;margin-bottom:34px}
+.conmutador .caja-con{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:#fff;border:1px solid var(--linea);box-shadow:0 10px 30px -20px rgba(15,23,42,.4)}
+.conmutador button{border:0;background:transparent;color:var(--gris);padding:10px 22px;border-radius:999px;font-weight:700;font-size:.98rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s}
+.conmutador button:hover{background:var(--papel);color:var(--tinta)}
+.conmutador button.activo{background:var(--tinta);color:#fff}
+.conmutador .ahorro{background:var(--naranja);color:#fff;border-radius:999px;padding:2px 8px;font-size:.75rem}
+.precio-der ul.dos{grid-template-columns:1fr 1fr;column-gap:22px}
+@media (max-width:560px){.precio-der ul.dos{grid-template-columns:1fr}}
+.alta{position:relative;margin-top:18px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:.93rem;color:rgba(255,255,255,.75)}
+.alta strong{color:#fff}
+.motivos{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:900px){.motivos{grid-template-columns:1fr}}
+
+/* Contacto */
+.contactos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:-70px;position:relative;z-index:4}
+.contacto-tarjeta{display:block;background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:28px;box-shadow:0 30px 60px -36px rgba(15,23,42,.45);transition:transform .25s,border-color .25s}
+a.contacto-tarjeta:hover{transform:translateY(-4px);border-color:rgba(232,89,12,.5)}
+.contacto-tarjeta .ico{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--naranja),var(--naranja-2));color:#fff;margin-bottom:18px;box-shadow:0 10px 24px -8px rgba(232,89,12,.7)}
+.contacto-tarjeta .ico svg{width:24px;height:24px}
+.contacto-tarjeta span{display:block;color:var(--gris);font-weight:600;font-size:.9rem}
+.contacto-tarjeta b{display:block;font-family:"Bricolage Grotesque";font-size:1.35rem;margin-top:2px}
+.contacto-tarjeta small{display:block;color:var(--gris);margin-top:8px;font-size:.92rem}
+@media (max-width:900px){.contactos{grid-template-columns:1fr;margin-top:-50px}}
+.dos-col{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:start}
+@media (max-width:900px){.dos-col{grid-template-columns:1fr;gap:36px}}
+.demo-caja{border-radius:28px;padding:40px;background:var(--noche);color:#fff;position:relative;overflow:hidden}
+.demo-caja::before{content:"";position:absolute;width:380px;height:380px;right:-150px;top:-150px;background:radial-gradient(closest-side,rgba(232,89,12,.55),transparent)}
+.demo-caja h2{position:relative;font-size:clamp(1.8rem,3.4vw,2.4rem);font-weight:800}
+.demo-caja>p{position:relative;color:rgba(255,255,255,.7);margin:12px 0 24px}
+.demo-caja ol{position:relative;list-style:none;display:grid;gap:16px;counter-reset:demo;margin-bottom:28px}
+.demo-caja li{display:flex;gap:14px;align-items:flex-start;color:rgba(255,255,255,.85)}
+.demo-caja li::before{counter-increment:demo;content:counter(demo);flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--naranja);color:#fff;font-family:"Bricolage Grotesque";font-weight:800}
+.demo-caja li b{color:#fff}
+.demo-caja .ctas{position:relative;display:flex;gap:10px;flex-wrap:wrap}
+.dos-col .faq{max-width:none}
+.dos-col h3.sub-titulo{font-size:1.6rem;margin-bottom:18px}
+.sobre{max-width:720px;margin:0 auto;text-align:center;color:var(--gris);font-size:1.05rem}
+
+/* Pie con enlaces */
+.pie-menu{display:flex;gap:18px;flex-wrap:wrap;font-weight:600}

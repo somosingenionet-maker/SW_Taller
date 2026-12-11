@@ -1,0 +1,11 @@
+import { chromium } from '@playwright/test';
+const [,, url, salida, ancho] = process.argv;
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: +ancho, height: 900 }, deviceScaleFactor: 1 });
+await p.goto(url, { waitUntil: 'networkidle' });
+await p.evaluate(() => { document.querySelectorAll('img').forEach(i => i.loading = 'eager'); document.querySelectorAll('.aparece').forEach(e => e.classList.add('visto')); });
+await p.waitForTimeout(1500);
+const info = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, w: innerWidth, rotas: [...document.images].filter(i => !i.naturalWidth).map(i => i.src) }));
+console.log(salida, JSON.stringify(info));
+await p.screenshot({ path: salida, fullPage: true, type: 'jpeg', quality: 60 });
+await b.close();

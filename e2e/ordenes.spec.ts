@@ -2,9 +2,9 @@ import { test, expect } from '@playwright/test';
 import { login, irA } from './helpers';
 
 // Vehículo de pruebas sembrado en el tenant demo (ver memoria de sesión:
-// veh-test-01..15, matrículas 9001TST..9015TST) — usarlo evita depender de
+// veh-test-01: Seat León 4821LMP del taller de demostración) — usarlo evita depender de
 // datos que un test anterior pudiera haber dejado a medias.
-const MATRICULA_PRUEBA = '9001TST';
+const MATRICULA_PRUEBA = '4821LMP';
 
 test('OT: crear un presupuesto lo añade a la lista, y se puede eliminar sin dejar rastro', async ({ page }) => {
   await login(page);

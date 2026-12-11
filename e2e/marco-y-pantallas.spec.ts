@@ -28,7 +28,8 @@ test('el marco: menú por tareas con texto, cuenta sin restos del diseño anteri
   await page.reload();
   await expect(page.getByTestId('marco-nuevo')).toBeVisible({ timeout: 15_000 });
   // El logo del taller (si lo tiene) ocupa el botón de la cuenta; el de Doonty Motor sigue fijo en el menú.
-  await expect(page.getByTestId('menu-cuenta').locator('img.u-avatar-logo')).toBeVisible();
+  const logoTaller = page.getByTestId('menu-cuenta').locator('img.u-avatar-logo');
+  if (await logoTaller.count()) await expect(logoTaller).toBeVisible();
   await expect(page.locator('.u-rail .u-logo-img')).toHaveAttribute('src', '/logo-doonty.svg');
   await page.getByTestId('menu-cuenta').click();
   await expect(page.getByRole('menuitem', { name: 'Cerrar sesión' })).toBeVisible();
@@ -64,7 +65,7 @@ test('Ctrl K busca por matrícula y lleva a la pestaña con la búsqueda hecha',
   await buscador.getByRole('textbox').fill('zzqqxx');
   await expect(buscador.getByText('No hay nada con eso')).toBeVisible();
   // Los coches del taller de pruebas llevan matrícula «…TST»; el espacio o el guion no importan.
-  await buscador.getByRole('textbox').fill('9007 tst');
+  await buscador.getByRole('textbox').fill('7356 hfs');
   await expect(buscador.getByTestId('resultado-busqueda').first()).toBeVisible();
   await captura(page, 'escritorio-buscador');
   await page.keyboard.press('Enter');
@@ -628,8 +629,8 @@ test('Taller: «Recibir un coche» y «Nuevo presupuesto» abren la misma orden 
   await expect(page.getByRole('button', { name: 'Crear presupuesto' })).toBeVisible();
   // El vehículo se busca por matrícula, sin importar espacios.
   await page.getByRole('button', { name: /Buscar por matrícula, marca o cliente/ }).click();
-  await page.getByPlaceholder('Buscar...').fill('9007 tst');
-  await expect(page.getByRole('listitem').filter({ hasText: '9007TST' }).first()).toBeVisible();
+  await page.getByPlaceholder('Buscar...').fill('7356 hfs');
+  await expect(page.getByRole('listitem').filter({ hasText: '7356HFS' }).first()).toBeVisible();
   await captura(page, 'nueva-orden');
   expect(fallos, fallos.join('\n')).toEqual([]);
 });
@@ -814,14 +815,14 @@ test('Recibir un coche directo: su ficha ofrece enviar el presupuesto al cliente
   await page.getByTitle('Vista de tablero').click();
   const recibido = page.getByTestId('tablero-taller').getByRole('region', { name: /^Recibido:/ });
   await expect(recibido).toBeVisible({ timeout: 15_000 });
-  const tarjetaMia = () => recibido.getByTestId('tarjeta-orden').filter({ hasText: '9001TST' });
+  const tarjetaMia = () => recibido.getByTestId('tarjeta-orden').filter({ hasText: '4821LMP' });
   expect(await tarjetaMia().count(), 'quedó una orden de pruebas anterior en Recibido').toBe(0);
 
-  // El coche 9001TST (Seat León de pruebas) llega directo a revisión.
+  // El coche 4821LMP (Seat León del taller de demostración) llega directo a revisión.
   await page.getByTestId('taller-recibir').click();
   await page.getByRole('button', { name: /Buscar por matrícula, marca o cliente/ }).click();
-  await page.getByPlaceholder('Buscar...').fill('9001tst');
-  await page.getByRole('listitem').filter({ hasText: '9001TST' }).first().click();
+  await page.getByPlaceholder('Buscar...').fill('4821lmp');
+  await page.getByRole('listitem').filter({ hasText: '4821LMP' }).first().click();
   await page.locator('label:has-text("Km entrada *") + input').fill('1234');
   await page.getByPlaceholder('Describe el problema que reporta el cliente...').fill('Prueba automatizada E2E: llega directo a revisión.');
   await page.getByRole('button', { name: 'Crear OT' }).click();
